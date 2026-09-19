@@ -1,0 +1,6 @@
+{
+  "name": "Precision Prosthetics and Orthotics",
+  "description": "Personalized prosthetic, orthotic and rehabilitation solutions designed around each patient's mobility, comfort and functional needs.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

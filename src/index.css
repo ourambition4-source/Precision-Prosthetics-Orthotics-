@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --color-midnight: #081b2a;
+    --color-deep-navy: #0b2235;
+    --color-steel-blue: #315c73;
+    --color-soft-steel: #44798c;
+    --color-warm-ivory: #faf9f6;
+    --color-soft-stone: #eef2f3;
+    --color-deep-charcoal: #182126;
+    --color-border-subtle: #e2e8f0;
+  }
+
+  html {
+    font-family: 'Inter', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: #182126;
+    background-color: #faf9f6;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #faf9f6;
+    color: #182126;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    color: #081b2a;
+    letter-spacing: -0.02em;
+  }
+
+  .font-editorial {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+  }
+}
+
+/* Accessible focus ring */
+:focus-visible {
+  outline: 2px solid #315c73;
+  outline-offset: 2px;
+}
+
+/* Subtle image zoom on hover */
+.img-editorial {
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.group:hover .img-editorial {
+  transform: scale(1.02);
+}
+
+/* Subtle arrow shift */
+.arrow-shift {
+  transition: transform 0.25s ease;
+}
+.group:hover .arrow-shift {
+  transform: translateX(4px);
+}
+
+/* Subtle hairline divider */
+.hairline-b {
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+}
+.hairline-t {
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Print friendly stylesheet */
+@media print {
+  header, footer, .no-print, [role="dialog"] {
+    display: none !important;
+  }
+}
