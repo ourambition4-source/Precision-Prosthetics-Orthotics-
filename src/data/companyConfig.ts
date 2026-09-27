@@ -62,10 +62,10 @@ export interface CompanyConfig {
 }
 
 export const COMPANY_CONFIG: CompanyConfig = {
-  companyName: 'Precision Prosthetics and Orthotics',
-  legalName: 'Precision Prosthetics and Orthotics',
+  companyName: 'PRECIZON Prosthetics & Orthotics',
+  legalName: 'PRECIZON Prosthetics and Orthotics',
   businessType: 'Prosthetic, Orthotic & Rehabilitation Clinical Centre',
-  tagline: 'Precision in Care. Personalised for Every Patient.',
+  tagline: 'PRECIZON in Care. Personalised for Every Patient.',
   address: {
     line1: 'Shop No. LG-289 & LG-298, Gaur City Centre',
     line2: 'Sector 4, Gaur City 1',
@@ -85,8 +85,8 @@ export const COMPANY_CONFIG: CompanyConfig = {
   whatsapp: {
     display: '+91 8062757180',
     raw: '918062757180',
-    defaultPrefilledMessage: 'Hello, I would like to enquire about prosthetic/orthotic services at Precision Prosthetics and Orthotics.',
-    chatUrl: 'https://wa.me/918062757180?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20prosthetic%2Forthotic%20services%20at%20Precision%20Prosthetics%20and%20Orthotics.'
+    defaultPrefilledMessage: 'Hello, I would like to enquire about prosthetic/orthotic services at PRECIZON Prosthetics & Orthotics.',
+    chatUrl: 'https://wa.me/918062757180?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20prosthetic%2Forthotic%20services%20at%20PRECIZON%20Prosthetics%20%26%20Orthotics.'
   },
   email: {
     official: 'contact@precizonpo.in',
@@ -104,7 +104,7 @@ export const COMPANY_CONFIG: CompanyConfig = {
     url: 'https://www.precizonpo.in'
   },
   maps: {
-    embedQuery: 'Precision Prosthetics and Orthotics, Gaur City Centre, Greater Noida West',
+    embedQuery: 'PRECIZON Prosthetics and Orthotics, Gaur City Centre, Greater Noida West',
     url: 'https://maps.google.com/?q=Gaur+City+Centre+Greater+Noida+West',
     locationNote: 'Easily accessible via Char Murti Chowk with dedicated patient elevator access to the Lower Ground floor.'
   },

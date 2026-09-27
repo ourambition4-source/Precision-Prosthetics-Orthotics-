@@ -157,7 +157,7 @@ export const EnquiryDetailModal: React.FC<EnquiryDetailModalProps> = ({
   const getWhatsAppLink = () => {
     const cleanPhone = enquiry.phone.replace(/[^0-9]/g, '');
     const phoneWithCode = cleanPhone.startsWith('91') ? cleanPhone : `91${cleanPhone}`;
-    const text = `Hello ${enquiry.patientName}, Greetings from Precision Prosthetics & Orthotics (Gaur City Centre, Greater Noida West). We have received your inquiry [Ref #${enquiry.id}] regarding ${enquiry.discipline}. When would be a convenient time for an initial clinical discussion or appointment?`;
+    const text = `Hello ${enquiry.patientName}, Greetings from PRECIZON Prosthetics & Orthotics (Gaur City Centre, Greater Noida West). We have received your inquiry [Ref #${enquiry.id}] regarding ${enquiry.discipline}. When would be a convenient time for an initial clinical discussion or appointment?`;
     return `https://wa.me/${phoneWithCode}?text=${encodeURIComponent(text)}`;
   };
 

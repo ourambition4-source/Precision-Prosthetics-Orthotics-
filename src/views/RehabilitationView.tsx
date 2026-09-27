@@ -1,9 +1,6 @@
 import React from 'react';
 import { NavTab, FAQItem } from '../types';
-import { 
-  Calendar, 
-  ArrowRight
-} from 'lucide-react';
+import { ArrowRight, Activity } from 'lucide-react';
 import { ConsultationCTA } from '../components/ConsultationCTA';
 import { FAQAccordion } from '../components/FAQAccordion';
 
@@ -40,30 +37,31 @@ export const RehabilitationView: React.FC<RehabilitationViewProps> = ({
   ];
 
   return (
-    <div className="w-full bg-[#faf9f6]">
+    <div className="w-full bg-[#F6F5F1]">
       
       {/* 1. HERO */}
-      <section className="py-20 lg:py-28 bg-white border-b border-slate-200/70">
+      <section className="py-20 lg:py-28 bg-white border-b border-[#A8B2B5]/25">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl space-y-4">
-            <span className="text-xs font-bold uppercase tracking-widest text-slate-400 block">
-              Gait Rehabilitation & Clinical Coaching
+            <span className="text-xs font-bold uppercase tracking-widest text-[#287A78] block">
+              Gait Rehabilitation &amp; Clinical Coaching
             </span>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-editorial font-medium text-[#081b2a] tracking-tight leading-tight">
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-editorial font-medium text-[#102A34] tracking-tight leading-tight">
               Rehabilitation <br />
-              <span className="italic text-[#315c73]">beyond the device.</span>
+              <span className="italic text-[#287A78]">beyond the device.</span>
             </h1>
-            <p className="text-base sm:text-lg lg:text-xl text-slate-600 leading-relaxed font-normal pt-2">
+            <p className="text-base sm:text-lg lg:text-xl text-[#5D6B70] leading-relaxed font-normal pt-2">
               Providing a prosthesis or orthosis is only the first step. Guided training, biomechanical gait adaptation, and ongoing clinical care ensure safe, confident mobility in everyday life.
             </p>
 
             <div className="pt-4 flex flex-wrap items-center gap-4">
               <button
                 onClick={onOpenConsultation}
-                className="inline-flex items-center justify-center px-7 py-3.5 rounded-lg text-xs font-bold uppercase tracking-wider text-white bg-[#081b2a] hover:bg-[#0b2235] transition-colors shadow-xs group"
+                id="rehab-hero-consult-btn"
+                className="inline-flex items-center justify-center px-7 py-3.5 rounded-lg text-xs font-bold uppercase tracking-wider text-[#F6F5F1] bg-[#102A34] hover:bg-[#15282F] transition-colors shadow-xs group"
               >
                 <span>Book Rehabilitation Consultation</span>
-                <ArrowRight className="w-3.5 h-3.5 ml-2 arrow-shift text-slate-300" aria-hidden="true" />
+                <ArrowRight className="w-3.5 h-3.5 ml-2 transition-transform group-hover:translate-x-1 text-[#75AAA7]" aria-hidden="true" />
               </button>
             </div>
           </div>
@@ -71,67 +69,67 @@ export const RehabilitationView: React.FC<RehabilitationViewProps> = ({
       </section>
 
       {/* 2. REHABILITATION CORE MODULES */}
-      <section className="py-24 lg:py-32 bg-[#faf9f6] border-b border-slate-200/70">
+      <section className="py-20 lg:py-28 bg-[#F6F5F1] border-b border-[#A8B2B5]/25">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
           
-          <div className="max-w-3xl space-y-4">
-            <span className="text-xs font-bold uppercase tracking-widest text-slate-400">
+          <div className="max-w-3xl space-y-3">
+            <span className="text-xs font-bold uppercase tracking-widest text-[#287A78]">
               Structured Pathway
             </span>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-editorial font-medium text-[#081b2a] leading-tight">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-editorial font-medium text-[#102A34] leading-tight">
               A comprehensive clinical recovery pathway
             </h2>
-            <p className="text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
+            <p className="text-sm sm:text-base text-[#5D6B70] leading-relaxed">
               Our clinicians coach patients through progressive milestones from initial weight acceptance to navigating stairs, ramps, and uneven outdoor terrain.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             
-            <div className="space-y-3 border-t border-slate-200/80 pt-6">
-              <span className="text-2xl font-editorial font-light text-slate-400 block">01</span>
-              <h3 className="text-lg font-bold text-[#081b2a]">Initial Clinical Assessment</h3>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            <div className="bg-white p-6 sm:p-8 rounded-2xl border border-[#A8B2B5]/30 space-y-3 shadow-xs">
+              <span className="text-2xl font-editorial font-light text-[#287A78] block">01</span>
+              <h3 className="text-base font-bold text-[#102A34]">Initial Clinical Assessment</h3>
+              <p className="text-xs sm:text-sm text-[#5D6B70] leading-relaxed">
                 Evaluating residual limb shape, joint range of motion, muscle strength, pelvic tilt, and balance to establish baseline recovery metrics.
               </p>
             </div>
 
-            <div className="space-y-3 border-t border-slate-200/80 pt-6">
-              <span className="text-2xl font-editorial font-light text-slate-400 block">02</span>
-              <h3 className="text-lg font-bold text-[#081b2a]">Parallel Bar Gait Training</h3>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            <div className="bg-white p-6 sm:p-8 rounded-2xl border border-[#A8B2B5]/30 space-y-3 shadow-xs">
+              <span className="text-2xl font-editorial font-light text-[#287A78] block">02</span>
+              <h3 className="text-base font-bold text-[#102A34]">Parallel Bar Gait Training</h3>
+              <p className="text-xs sm:text-sm text-[#5D6B70] leading-relaxed">
                 Structured weight-shifting drills, equal step length development, stance-phase stabilization, and controlled heel-strike to toe-off roll.
               </p>
             </div>
 
-            <div className="space-y-3 border-t border-slate-200/80 pt-6">
-              <span className="text-2xl font-editorial font-light text-slate-400 block">03</span>
-              <h3 className="text-lg font-bold text-[#081b2a]">Donning & Doffing Education</h3>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            <div className="bg-white p-6 sm:p-8 rounded-2xl border border-[#A8B2B5]/30 space-y-3 shadow-xs">
+              <span className="text-2xl font-editorial font-light text-[#287A78] block">03</span>
+              <h3 className="text-base font-bold text-[#102A34]">Donning &amp; Doffing Education</h3>
+              <p className="text-xs sm:text-sm text-[#5D6B70] leading-relaxed">
                 Mastering independent silicone liner application without air pockets, pin-lock engagement, suspension sleeve sealing, and sock adjustment.
               </p>
             </div>
 
-            <div className="space-y-3 border-t border-slate-200/80 pt-6">
-              <span className="text-2xl font-editorial font-light text-slate-400 block">04</span>
-              <h3 className="text-lg font-bold text-[#081b2a]">Balance & Terrain Navigation</h3>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            <div className="bg-white p-6 sm:p-8 rounded-2xl border border-[#A8B2B5]/30 space-y-3 shadow-xs">
+              <span className="text-2xl font-editorial font-light text-[#287A78] block">04</span>
+              <h3 className="text-base font-bold text-[#102A34]">Balance &amp; Terrain Navigation</h3>
+              <p className="text-xs sm:text-sm text-[#5D6B70] leading-relaxed">
                 Transitioning beyond flat floors: coaching on ramp ascent/descent, curb navigation, stepping over obstacles, and stair climbing techniques.
               </p>
             </div>
 
-            <div className="space-y-3 border-t border-slate-200/80 pt-6">
-              <span className="text-2xl font-editorial font-light text-slate-400 block">05</span>
-              <h3 className="text-lg font-bold text-[#081b2a]">Skin & Volume Management</h3>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            <div className="bg-white p-6 sm:p-8 rounded-2xl border border-[#A8B2B5]/30 space-y-3 shadow-xs">
+              <span className="text-2xl font-editorial font-light text-[#287A78] block">05</span>
+              <h3 className="text-base font-bold text-[#102A34]">Skin &amp; Volume Management</h3>
+              <p className="text-xs sm:text-sm text-[#5D6B70] leading-relaxed">
                 Training patients to recognize early friction hotspots, maintain residual limb hygiene, manage daily volume swelling, and avoid skin breakdown.
               </p>
             </div>
 
-            <div className="space-y-3 border-t border-slate-200/80 pt-6">
-              <span className="text-2xl font-editorial font-light text-slate-400 block">06</span>
-              <h3 className="text-lg font-bold text-[#081b2a]">Long-Term Follow-Up</h3>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            <div className="bg-white p-6 sm:p-8 rounded-2xl border border-[#A8B2B5]/30 space-y-3 shadow-xs">
+              <span className="text-2xl font-editorial font-light text-[#287A78] block">06</span>
+              <h3 className="text-base font-bold text-[#102A34]">Long-Term Follow-Up</h3>
+              <p className="text-xs sm:text-sm text-[#5D6B70] leading-relaxed">
                 Scheduled reviews at 2 weeks, 1 month, 3 months, 6 months, and annually to realign components, evaluate wear, and replace consumable parts.
               </p>
             </div>
@@ -141,22 +139,22 @@ export const RehabilitationView: React.FC<RehabilitationViewProps> = ({
       </section>
 
       {/* 3. REHABILITATION FAQ */}
-      <section className="py-24 lg:py-32 bg-white border-b border-slate-200/70">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <section className="py-20 lg:py-28 bg-white border-b border-[#A8B2B5]/25">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           
           <div className="space-y-3">
-            <span className="text-xs font-bold uppercase tracking-widest text-slate-400">
+            <span className="text-xs font-bold uppercase tracking-widest text-[#287A78]">
               Rehabilitation Guidance
             </span>
-            <h2 className="text-3xl sm:text-4xl font-editorial font-medium text-[#081b2a]">
+            <h2 className="text-3xl sm:text-4xl font-editorial font-medium text-[#102A34]">
               Frequently asked questions
             </h2>
-            <p className="text-xs sm:text-sm text-slate-600">
+            <p className="text-xs sm:text-sm text-[#5D6B70]">
               Clinical insights on recovery duration, gait exercises, and follow-up schedules.
             </p>
           </div>
 
-          <div className="bg-[#faf9f6] p-6 sm:p-10 rounded-lg border border-slate-200/80">
+          <div className="bg-[#F6F5F1] p-6 sm:p-10 rounded-2xl border border-[#A8B2B5]/30 shadow-xs">
             <FAQAccordion items={rehabFAQs} />
           </div>
 

@@ -16,17 +16,21 @@ import { ConsultationFormData } from '../types';
 import { COMPANY_CONFIG } from '../data/companyConfig';
 import { useFocusTrap } from '../hooks/useFocusTrap';
 import { enquiryStore } from '../services/enquiryStore';
+import { useToast } from './admin/AdminToast';
+import { Logo } from './Logo';
 
 interface ConsultationModalProps {
   isOpen: boolean;
   onClose: () => void;
   defaultService?: string;
+  initialMessage?: string;
 }
 
 export const ConsultationModal: React.FC<ConsultationModalProps> = ({ 
   isOpen, 
   onClose,
-  defaultService = 'Prosthetics (Upper / Lower Limb)'
+  defaultService = 'Prosthetics (Upper / Lower Limb)',
+  initialMessage = ''
 }) => {
   const [formData, setFormData] = useState<ConsultationFormData>({
     fullName: '',
@@ -35,15 +39,28 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
     city: '',
     serviceRequired: defaultService,
     preferredContactMethod: 'Phone',
-    message: '',
+    message: initialMessage,
     consentAgreed: false
   });
+
+  useEffect(() => {
+    if (isOpen && initialMessage) {
+      setFormData(prev => ({
+        ...prev,
+        message: initialMessage,
+        serviceRequired: initialMessage.includes('Orthotic') || initialMessage.includes('AFO')
+          ? 'Orthotics (Braces & Supports)'
+          : 'Prosthetics (Upper / Lower Limb)'
+      }));
+    }
+  }, [isOpen, initialMessage]);
 
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [referenceId, setReferenceId] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [statusAnnouncement, setStatusAnnouncement] = useState('');
+  const { showToast } = useToast();
 
   const firstInputRef = useRef<HTMLInputElement>(null);
   const successHeadingRef = useRef<HTMLHeadingElement>(null);
@@ -106,6 +123,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
       setReferenceId(generatedRef);
       setIsSubmitting(false);
       setIsSubmitted(true);
+      showToast('Thank you. Your request has been received.', `Reference: ${generatedRef}. Our team will contact you within 1 business day.`, 'success');
       setStatusAnnouncement(
         `Consultation request successfully submitted. Reference number ${generatedRef}. Our clinical coordinator will reach out via ${formData.preferredContactMethod} within 1 business day.`
       );
@@ -131,7 +149,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
 
   const createWhatsAppUrl = () => {
     const text = encodeURIComponent(
-      `Hello, I would like to enquire about prosthetic/orthotic services at Precision Prosthetics and Orthotics. (Consultation Ref #${referenceId || 'NEW'} for ${formData.fullName || 'Patient'}, Contact: ${formData.phone})`
+      `Hello, I would like to enquire about prosthetic/orthotic services at PRECIZON Prosthetics & Orthotics. (Consultation Ref #${referenceId || 'NEW'} for ${formData.fullName || 'Patient'}, Contact: ${formData.phone})`
     );
     return `https://wa.me/${COMPANY_CONFIG.whatsapp.raw}?text=${text}`;
   };
@@ -168,22 +186,22 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
       >
         
         {/* Modal Header */}
-        <div className="bg-[#081b2a] text-white px-6 sm:px-8 py-6 flex items-start justify-between border-b border-slate-800">
-          <div className="space-y-1">
-            <span className="text-[10px] font-bold tracking-widest uppercase text-slate-400 block">
-              Appointment Scheduling
-            </span>
+        <div className="bg-[#102A34] text-[#F6F5F1] px-6 sm:px-8 py-5 flex items-start justify-between border-b border-[#A8B2B5]/20">
+          <div className="space-y-1.5">
+            <div className="mb-2">
+              <Logo size="sm" variant="white" />
+            </div>
             <h3 id="consultation-modal-title" className="text-xl sm:text-2xl font-editorial font-medium text-white tracking-tight">
               Book a Clinical Consultation
             </h3>
-            <p id="consultation-modal-desc" className="text-xs text-slate-300">
-              {COMPANY_CONFIG.companyName} • Greater Noida West
+            <p id="consultation-modal-desc" className="text-xs text-[#A8B2B5]">
+              {COMPANY_CONFIG.companyName} • Greater Noida West Clinic
             </p>
           </div>
           <button
             ref={closeButtonRef}
             onClick={onClose}
-            className="p-1 rounded-md text-slate-400 hover:text-white hover:bg-slate-800 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400"
+            className="p-1 rounded-md text-[#A8B2B5] hover:text-white hover:bg-white/10 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#287A78] cursor-pointer"
             aria-label="Close consultation modal"
             id="close-consultation-modal-btn"
           >
@@ -192,7 +210,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
         </div>
 
         {/* Modal Body */}
-        <div className="p-6 sm:p-8 bg-[#faf9f6]">
+        <div className="p-6 sm:p-8 bg-[#F6F5F1]">
           {isSubmitted ? (
             <div 
               className="text-center py-6 space-y-4" 
@@ -200,22 +218,22 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
               role="region"
               aria-label="Submission Confirmation"
             >
-              <div className="w-14 h-14 bg-slate-100 text-[#081b2a] rounded-full flex items-center justify-center mx-auto" aria-hidden="true">
-                <CheckCircle2 className="w-8 h-8" />
+              <div className="w-14 h-14 bg-emerald-100 text-[#287A78] rounded-full flex items-center justify-center mx-auto" aria-hidden="true">
+                <CheckCircle2 className="w-8 h-8 text-[#287A78]" />
               </div>
               <div>
                 <h4 
                   ref={successHeadingRef}
                   tabIndex={-1}
-                  className="text-2xl font-editorial font-medium text-[#081b2a] focus:outline-none"
+                  className="text-2xl font-editorial font-medium text-[#102A34] focus:outline-none"
                 >
                   Consultation Request Received
                 </h4>
-                <p className="text-xs font-semibold text-[#315c73] mt-1">
-                  Reference ID: <span className="font-mono bg-white px-2 py-0.5 rounded border border-slate-200">{referenceId}</span>
+                <p className="text-xs font-semibold text-[#287A78] mt-1">
+                  Reference ID: <span className="font-mono bg-white px-2 py-0.5 rounded border border-[#A8B2B5]/40">{referenceId}</span>
                 </p>
-                <p className="text-xs sm:text-sm text-slate-600 mt-2 max-w-md mx-auto leading-relaxed">
-                  Thank you, <strong className="text-slate-900">{formData.fullName}</strong>. Our clinical coordinator will review your requirement and reach out via your preferred method (<strong className="text-slate-900">{formData.preferredContactMethod}</strong>: {formData.preferredContactMethod === 'Email' ? formData.email : formData.phone}) within 1 business day to schedule your assessment.
+                <p className="text-xs sm:text-sm text-[#5D6B70] mt-2 max-w-md mx-auto leading-relaxed">
+                  Thank you, <strong className="text-[#102A34]">{formData.fullName}</strong>. Our clinical coordinator will review your requirement and reach out via your preferred method (<strong className="text-[#102A34]">{formData.preferredContactMethod}</strong>: {formData.preferredContactMethod === 'Email' ? formData.email : formData.phone}) within 1 business day to schedule your assessment.
                 </p>
               </div>
 
@@ -479,10 +497,10 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
                   type="submit"
                   disabled={isSubmitting}
                   id="submit-consultation-btn"
-                  className="w-full sm:w-auto inline-flex items-center justify-center px-7 py-3 rounded-lg text-xs font-bold uppercase tracking-wider text-white bg-[#081b2a] hover:bg-[#0b2235] transition-colors shadow-xs group disabled:opacity-50"
+                  className="w-full sm:w-auto inline-flex items-center justify-center px-7 py-3 rounded-lg text-xs font-bold uppercase tracking-wider text-[#F6F5F1] bg-[#102A34] hover:bg-[#15282F] transition-colors shadow-xs group disabled:opacity-50"
                 >
                   <span>{isSubmitting ? 'Submitting...' : 'Confirm Consultation Request'}</span>
-                  {!isSubmitting && <ArrowRight className="w-3.5 h-3.5 ml-2 arrow-shift text-slate-300" aria-hidden="true" />}
+                  {!isSubmitting && <ArrowRight className="w-3.5 h-3.5 ml-2 arrow-shift text-[#A8B2B5]" aria-hidden="true" />}
                 </button>
               </div>
 

@@ -1,110 +1,409 @@
-import React from 'react';
-import { NavTab } from '../types';
+import React, { useState, useEffect } from 'react';
+import { NavTab, Product, TestimonialItem } from '../types';
 import { 
   ArrowRight, 
-  Calendar, 
-  ArrowUpRight
+  Eye, 
+  Plus, 
+  Quote, 
+  Star, 
+  CheckCircle2, 
+  ChevronRight,
+  ArrowUpRight,
+  Sparkles,
+  Sliders
 } from 'lucide-react';
-import { ConsultationCTA } from '../components/ConsultationCTA';
-import { PatientSuccessStories } from '../components/PatientSuccessStories';
-import { COMPANY_CONFIG } from '../data/companyConfig';
+import { productStore } from '../services/productStore';
+import { testimonialStore } from '../services/testimonialStore';
+import { ProductQuickViewModal } from '../components/ProductQuickViewModal';
+import { TestimonialDetailModal } from '../components/TestimonialDetailModal';
+import { WhatsAppAction, LocationAction } from '../components/InteractiveContactPopovers';
+import { CinematicHero } from '../components/CinematicHero';
 
 interface HomeViewProps {
   setActiveTab: (tab: NavTab) => void;
-  onOpenConsultation: () => void;
+  onOpenConsultation: (productName?: string) => void;
   onOpenKLevelGuide?: () => void;
   onOpenPreVisitGuide?: () => void;
 }
 
 export const HomeView: React.FC<HomeViewProps> = ({
   setActiveTab,
-  onOpenConsultation,
-  onOpenKLevelGuide,
-  onOpenPreVisitGuide,
+  onOpenConsultation
 }) => {
+  // CMS state subscriptions
+  const [featuredProducts, setFeaturedProducts] = useState<Product[]>([]);
+  const [patientTestimonials, setPatientTestimonials] = useState<TestimonialItem[]>([]);
+
+  // Interactive modal states
+  const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
+  const [selectedTestimonial, setSelectedTestimonial] = useState<TestimonialItem | null>(null);
+
+  useEffect(() => {
+    const updateData = () => {
+      // Get up to 3 published products (featured prioritized)
+      const allPub = productStore.getPublished();
+      const feat = allPub.filter((p) => p.featured);
+      const displayProds = feat.length >= 3 ? feat.slice(0, 3) : allPub.slice(0, 3);
+      setFeaturedProducts(displayProds);
+
+      // Get up to 3 approved testimonials
+      const allTests = testimonialStore.getPublished();
+      setPatientTestimonials(allTests.slice(0, 3));
+    };
+
+    updateData();
+    const unsubProd = productStore.subscribe(updateData);
+    const unsubTest = testimonialStore.subscribe(updateData);
+    return () => {
+      unsubProd();
+      unsubTest();
+    };
+  }, []);
+
   const navigateTo = (tab: NavTab) => {
     setActiveTab(tab);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const scrollToCoreCare = () => {
+    const el = document.getElementById('core-care');
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
   return (
-    <div className="w-full bg-[#faf9f6]">
+    <div className="w-full bg-[#F6F5F1] text-[#15282F]">
       
-      {/* 1. PREMIUM EDITORIAL HERO (80–90vh on Desktop) */}
-      <section className="relative w-full min-h-[80vh] lg:min-h-[85vh] flex items-center pt-8 pb-16 lg:py-20 border-b border-slate-200/70 overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+      {/* -------------------------------------------------------------
+          01. CINEMATIC FULL-SCREEN VIDEO HERO (100svh, min 760px desktop)
+          Movement + Precision Engineering + Rehabilitation + Confidence
+      -------------------------------------------------------------- */}
+      <CinematicHero
+        onOpenConsultation={() => onOpenConsultation()}
+        onExploreCare={scrollToCoreCare}
+        onOpenProsthetics={() => navigateTo('prosthetics')}
+        onOpenVisualizer={() => navigateTo('visualizer')}
+      />
+
+      {/* -------------------------------------------------------------
+          02. CORE CARE (3 Large Panels: Prosthetics, Orthotics, Rehab)
+      -------------------------------------------------------------- */}
+      <section 
+        id="core-care" 
+        className="py-20 lg:py-24 border-b border-[#A8B2B5]/30 scroll-mt-20"
+        aria-label="Our Clinical Care"
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          {/* Section Header */}
+          <div className="max-w-2xl mb-12">
+            <span className="text-[11px] font-bold uppercase tracking-widest text-[#287A78] block mb-2">
+              OUR CARE
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-editorial font-medium text-[#102A34] tracking-tight">
+              Solutions built around movement.
+            </h2>
+          </div>
+
+          {/* Three Large Image Panels */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+            
+            {/* Panel 1: Prosthetics */}
+            <article 
+              onClick={() => navigateTo('prosthetics')}
+              className="group cursor-pointer bg-white rounded-2xl overflow-hidden border border-[#A8B2B5]/30 hover:border-[#287A78]/50 shadow-xs hover:shadow-lg transition-all duration-300 flex flex-col"
+              id="card-care-prosthetics"
+            >
+              <div className="aspect-4/3 w-full overflow-hidden bg-[#EDF2F1]">
+                <img
+                  src="https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&fit=crop&q=80&w=1000"
+                  alt="Modern prosthetic carbon foot fitting"
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover group-hover:scale-103 transition-transform duration-500"
+                />
+              </div>
+              <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+                <div className="space-y-2">
+                  <h3 className="text-xl font-bold text-[#102A34] group-hover:text-[#287A78] transition-colors">
+                    Prosthetics
+                  </h3>
+                  <p className="text-xs sm:text-sm text-[#5D6B70] leading-relaxed">
+                    Custom prosthetic solutions designed around individual mobility and daily life.
+                  </p>
+                </div>
+                <div className="pt-6 flex items-center text-xs font-bold text-[#287A78] group-hover:text-[#102A34] transition-colors">
+                  <span>Explore</span>
+                  <ArrowRight className="w-3.5 h-3.5 ml-1.5 transition-transform group-hover:translate-x-1" />
+                </div>
+              </div>
+            </article>
+
+            {/* Panel 2: Orthotics */}
+            <article 
+              onClick={() => navigateTo('orthotics')}
+              className="group cursor-pointer bg-white rounded-2xl overflow-hidden border border-[#A8B2B5]/30 hover:border-[#287A78]/50 shadow-xs hover:shadow-lg transition-all duration-300 flex flex-col"
+              id="card-care-orthotics"
+            >
+              <div className="aspect-4/3 w-full overflow-hidden bg-[#EDF2F1]">
+                <img
+                  src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&q=80&w=1000"
+                  alt="Custom orthotic ankle brace and mobility support"
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover group-hover:scale-103 transition-transform duration-500"
+                />
+              </div>
+              <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+                <div className="space-y-2">
+                  <h3 className="text-xl font-bold text-[#102A34] group-hover:text-[#287A78] transition-colors">
+                    Orthotics
+                  </h3>
+                  <p className="text-xs sm:text-sm text-[#5D6B70] leading-relaxed">
+                    Personalised orthotic solutions supporting stability, alignment and movement.
+                  </p>
+                </div>
+                <div className="pt-6 flex items-center text-xs font-bold text-[#287A78] group-hover:text-[#102A34] transition-colors">
+                  <span>Explore</span>
+                  <ArrowRight className="w-3.5 h-3.5 ml-1.5 transition-transform group-hover:translate-x-1" />
+                </div>
+              </div>
+            </article>
+
+            {/* Panel 3: Rehabilitation */}
+            <article 
+              onClick={() => navigateTo('rehabilitation')}
+              className="group cursor-pointer bg-white rounded-2xl overflow-hidden border border-[#A8B2B5]/30 hover:border-[#287A78]/50 shadow-xs hover:shadow-lg transition-all duration-300 flex flex-col"
+              id="card-care-rehabilitation"
+            >
+              <div className="aspect-4/3 w-full overflow-hidden bg-[#EDF2F1]">
+                <img
+                  src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&q=80&w=1000"
+                  alt="Clinical gait training and rehabilitation therapy"
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover group-hover:scale-103 transition-transform duration-500"
+                />
+              </div>
+              <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+                <div className="space-y-2">
+                  <h3 className="text-xl font-bold text-[#102A34] group-hover:text-[#287A78] transition-colors">
+                    Rehabilitation
+                  </h3>
+                  <p className="text-xs sm:text-sm text-[#5D6B70] leading-relaxed">
+                    Guided adaptation, gait and mobility support throughout rehabilitation.
+                  </p>
+                </div>
+                <div className="pt-6 flex items-center text-xs font-bold text-[#287A78] group-hover:text-[#102A34] transition-colors">
+                  <span>Explore</span>
+                  <ArrowRight className="w-3.5 h-3.5 ml-1.5 transition-transform group-hover:translate-x-1" />
+                </div>
+              </div>
+            </article>
+
+          </div>
+        </div>
+      </section>
+
+      {/* -------------------------------------------------------------
+          03. WHY PRECISION (Merged Clinical Care & Engineering Section)
+      -------------------------------------------------------------- */}
+      <section 
+        className="py-20 lg:py-24 bg-[#EDF2F1] border-b border-[#A8B2B5]/30"
+        aria-label="Clinical care meets precision engineering"
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
             
-            {/* Left Column: Refined Editorial Typography */}
-            <div className="lg:col-span-7 space-y-8">
-              <div className="space-y-3">
-                <span className="text-[11px] font-bold tracking-[0.2em] uppercase text-slate-500 block">
-                  PRECISION PROSTHETICS & ORTHOTICS
-                </span>
-                <h1 className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-editorial font-medium tracking-tight text-[#081b2a] leading-[1.08]">
-                  Move with confidence. <br />
-                  <span className="italic text-[#315c73]">Live with independence.</span>
-                </h1>
-              </div>
-
-              <p className="text-base sm:text-lg lg:text-xl text-slate-600 max-w-xl leading-relaxed font-normal">
-                Personalised prosthetic, orthotic and rehabilitation care designed around your body, movement and everyday life.
-              </p>
-
-              <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
-                <button
-                  onClick={onOpenConsultation}
-                  id="hero-book-btn"
-                  className="inline-flex items-center justify-center px-8 py-4 rounded-lg text-xs font-bold uppercase tracking-wider text-white bg-[#081b2a] hover:bg-[#0b2235] transition-colors shadow-xs group"
-                >
-                  <span>Book a Consultation</span>
-                  <ArrowRight className="w-3.5 h-3.5 ml-2 arrow-shift text-slate-300" aria-hidden="true" />
-                </button>
-
-                <button
-                  onClick={() => {
-                    const servicesEl = document.getElementById('services-overview');
-                    if (servicesEl) {
-                      servicesEl.scrollIntoView({ behavior: 'smooth' });
-                    } else {
-                      navigateTo('prosthetics');
-                    }
-                  }}
-                  id="hero-explore-btn"
-                  className="inline-flex items-center justify-center px-7 py-4 rounded-lg text-xs font-semibold tracking-wider text-slate-800 bg-transparent hover:bg-slate-200/50 border border-slate-300 transition-colors"
-                >
-                  <span>Explore Our Care</span>
-                </button>
-              </div>
-
-              {/* Minimal clinical subtext */}
-              <div className="pt-6 border-t border-slate-200/60 flex flex-wrap items-center gap-x-8 gap-y-2 text-xs text-slate-500">
-                <span>Certified Clinical Prosthetist-Orthotists</span>
-                <span className="hidden sm:inline">•</span>
-                <span>Diagnostic Check Socket Protocols</span>
-                <span className="hidden sm:inline">•</span>
-                <span>Rehabilitation & Gait Training</span>
+            {/* Left: Fitting Image */}
+            <div className="lg:col-span-5">
+              <div className="relative rounded-2xl overflow-hidden shadow-md border border-[#A8B2B5]/40 bg-white aspect-4/3 lg:aspect-5/6">
+                <img
+                  src="https://images.unsplash.com/photo-1581093458791-9f3c3900df4b?auto=format&fit=crop&q=80&w=1000"
+                  alt="Prosthetist performing socket fitting and alignment"
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover"
+                />
               </div>
             </div>
 
-            {/* Right Column: Large Immersive Photograph */}
-            <div className="lg:col-span-5 relative group">
-              <div className="relative rounded-lg overflow-hidden border border-slate-200/80 bg-slate-100 aspect-[4/5] sm:aspect-[3/4] lg:aspect-[4/5] shadow-xs">
-                <img
-                  src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1200&q=85"
-                  alt="Certified prosthetist carefully aligning prosthetic limb with patient in modern rehabilitation clinic"
-                  className="w-full h-full object-cover object-center img-editorial"
-                  referrerPolicy="no-referrer"
-                  loading="eager"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#081b2a]/70 via-transparent to-transparent pointer-events-none" />
-                <div className="absolute bottom-6 left-6 right-6 text-white space-y-1">
-                  <span className="text-[10px] font-bold tracking-widest uppercase text-sky-300 block">
-                    Clinical Alignment & Fitting
+            {/* Right: Exactly Three Items */}
+            <div className="lg:col-span-7 space-y-8">
+              <div>
+                <span className="text-[11px] font-bold uppercase tracking-widest text-[#287A78] block mb-2">
+                  WHY PRECISION
+                </span>
+                <h2 className="text-3xl sm:text-4xl font-editorial font-medium text-[#102A34] tracking-tight leading-tight">
+                  Clinical care meets precision engineering.
+                </h2>
+              </div>
+
+              <div className="space-y-6">
+                {/* Item 01 */}
+                <div className="flex items-start space-x-4">
+                  <span className="text-base font-mono font-bold text-[#287A78] mt-0.5">
+                    01
                   </span>
-                  <p className="text-xs text-slate-200 leading-snug">
-                    Precision fitting ensures anatomical balance, weight distribution, and comfortable movement.
-                  </p>
+                  <div>
+                    <h3 className="text-base font-bold text-[#102A34] mb-1">
+                      Personalised Assessment
+                    </h3>
+                    <p className="text-xs sm:text-sm text-[#5D6B70] leading-relaxed">
+                      Detailed anatomical assessment, joint range-of-motion evaluation, and personal lifestyle profiling before device recommendation.
+                    </p>
+                  </div>
+                </div>
+
+                {/* Item 02 */}
+                <div className="flex items-start space-x-4">
+                  <span className="text-base font-mono font-bold text-[#287A78] mt-0.5">
+                    02
+                  </span>
+                  <div>
+                    <h3 className="text-base font-bold text-[#102A34] mb-1">
+                      Precision Fitting &amp; Alignment
+                    </h3>
+                    <p className="text-xs sm:text-sm text-[#5D6B70] leading-relaxed">
+                      Diagnostic check socket trials visually verify pressure distribution, followed by dynamic alignment balancing ground reaction forces.
+                    </p>
+                  </div>
+                </div>
+
+                {/* Item 03 */}
+                <div className="flex items-start space-x-4">
+                  <span className="text-base font-mono font-bold text-[#287A78] mt-0.5">
+                    03
+                  </span>
+                  <div>
+                    <h3 className="text-base font-bold text-[#102A34] mb-1">
+                      Rehabilitation &amp; Follow-Up
+                    </h3>
+                    <p className="text-xs sm:text-sm text-[#5D6B70] leading-relaxed">
+                      Structured gait coaching, limb volume adaptation, and ongoing component maintenance ensure confident long-term movement.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Approach Action */}
+              <div className="pt-2">
+                <button
+                  type="button"
+                  onClick={() => navigateTo('about')}
+                  className="inline-flex items-center text-xs font-bold text-[#102A34] hover:text-[#287A78] transition-colors group"
+                >
+                  <span>Learn About Our Approach</span>
+                  <ArrowRight className="w-3.5 h-3.5 ml-1.5 transition-transform group-hover:translate-x-1 text-[#287A78]" />
+                </button>
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      {/* -------------------------------------------------------------
+          03.5 VIRTUAL FITTING STUDIO (Wear Directly on Hand & Leg)
+      -------------------------------------------------------------- */}
+      <section 
+        className="py-20 lg:py-24 bg-[#102A34] text-white border-b border-[#2C5765] relative overflow-hidden"
+        aria-label="AI Virtual Fitting Studio"
+      >
+        {/* Background ambient medical grid */}
+        <div className="absolute inset-0 opacity-10 pointer-events-none bg-[radial-gradient(#75AAA7_1px,transparent_1px)] [background-size:24px_24px]" />
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+            
+            {/* Left Content */}
+            <div className="lg:col-span-6 space-y-6">
+              <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-[#75AAA7]/20 border border-[#75AAA7]/40 text-[#75AAA7] text-xs font-semibold tracking-wider uppercase">
+                <Sparkles className="w-3.5 h-3.5" />
+                <span>New: AI Virtual Try-On Technology</span>
+              </div>
+
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-editorial font-medium text-white tracking-tight leading-tight">
+                Wear directly on your hand or leg to visualize before your visit.
+              </h2>
+
+              <p className="text-sm sm:text-base text-[#C5D2D6] leading-relaxed">
+                Upload a photo of your hand, arm, leg or foot—or choose from anatomical presets. Experience how bionic hands, carbon running blades, microprocessor knees, and dynamic AFO braces fit and align with real-time 360° controls and NVIDIA NIM vision analysis.
+              </p>
+
+              {/* Feature Points */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-xs text-[#E2E8F0]">
+                <div className="flex items-center space-x-2 bg-white/5 p-2.5 rounded-xl border border-white/10">
+                  <CheckCircle2 className="w-4 h-4 text-[#75AAA7] flex-shrink-0" />
+                  <span>Wear directly on patient photo</span>
+                </div>
+                <div className="flex items-center space-x-2 bg-white/5 p-2.5 rounded-xl border border-white/10">
+                  <CheckCircle2 className="w-4 h-4 text-[#75AAA7] flex-shrink-0" />
+                  <span>Carbon, Titanium &amp; Skin finishes</span>
+                </div>
+                <div className="flex items-center space-x-2 bg-white/5 p-2.5 rounded-xl border border-white/10">
+                  <CheckCircle2 className="w-4 h-4 text-[#75AAA7] flex-shrink-0" />
+                  <span>NVIDIA Vision AI alignment</span>
+                </div>
+                <div className="flex items-center space-x-2 bg-white/5 p-2.5 rounded-xl border border-white/10">
+                  <CheckCircle2 className="w-4 h-4 text-[#75AAA7] flex-shrink-0" />
+                  <span>Download fitting prescription</span>
+                </div>
+              </div>
+
+              {/* Action Button */}
+              <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => navigateTo('visualizer')}
+                  className="px-6 py-3.5 bg-[#75AAA7] hover:bg-[#5E9592] text-[#102A34] font-bold rounded-xl shadow-lg transition-all duration-200 flex items-center justify-center space-x-2 text-sm group"
+                >
+                  <Sliders className="w-4 h-4 text-[#102A34]" />
+                  <span>Launch Virtual Fitting Studio</span>
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => onOpenConsultation('Inquiry from Virtual Fitting Studio showcase')}
+                  className="px-5 py-3.5 bg-white/10 hover:bg-white/20 text-white font-semibold rounded-xl text-sm transition-colors border border-white/20 text-center"
+                >
+                  <span>Book In-Person Scan</span>
+                </button>
+              </div>
+            </div>
+
+            {/* Right Interactive Preview Card */}
+            <div className="lg:col-span-6">
+              <div 
+                onClick={() => navigateTo('visualizer')}
+                className="relative rounded-2xl overflow-hidden shadow-2xl border border-[#2C5765] bg-[#0A181E] aspect-[4/3] group cursor-pointer"
+              >
+                {/* Visualizer Mock Composite */}
+                <img
+                  src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&q=80&w=1000"
+                  alt="Patient limb with carbon running blade visualizer"
+                  className="w-full h-full object-cover opacity-85 group-hover:scale-102 transition-transform duration-500"
+                />
+
+                {/* Overlay Badge Bar */}
+                <div className="absolute top-4 left-4 right-4 flex items-center justify-between">
+                  <span className="bg-[#102A34]/85 backdrop-blur-md text-white text-xs font-bold px-3 py-1.5 rounded-lg border border-white/20 flex items-center space-x-1.5">
+                    <Sparkles className="w-3.5 h-3.5 text-[#38BDF8]" />
+                    <span>Live AR Overlay</span>
+                  </span>
+                  <span className="bg-[#75AAA7] text-[#102A34] text-xs font-bold px-3 py-1 rounded-full shadow">
+                    Interactive
+                  </span>
+                </div>
+
+                {/* Bottom Callout */}
+                <div className="absolute bottom-4 left-4 right-4 p-3.5 bg-[#102A34]/90 backdrop-blur-md rounded-xl border border-white/20 flex items-center justify-between">
+                  <div>
+                    <p className="text-xs font-bold text-white">Cheetah Carbon Running Blade</p>
+                    <p className="text-[11px] text-[#A8B4B8]">Aligned with 5° flexion angle &amp; active suction socket</p>
+                  </div>
+                  <span className="text-xs font-bold text-[#75AAA7] flex items-center space-x-1 group-hover:translate-x-1 transition-transform">
+                    <span>Try On</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </span>
                 </div>
               </div>
             </div>
@@ -113,486 +412,342 @@ export const HomeView: React.FC<HomeViewProps> = ({
         </div>
       </section>
 
-      {/* 2. EDITORIAL STATEMENT / PHILOSOPHY */}
-      <section className="py-20 lg:py-28 bg-[#faf9f6] border-b border-slate-200/70">
+      {/* -------------------------------------------------------------
+          04. FEATURED PRODUCTS (CMS-driven, max 3 desktop)
+      -------------------------------------------------------------- */}
+      <section 
+        className="py-20 lg:py-24 border-b border-[#A8B2B5]/30"
+        aria-label="Featured Mobility Solutions"
+      >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-            <div className="lg:col-span-5">
-              <span className="text-xs font-bold uppercase tracking-widest text-slate-400 block mb-3">
-                Clinical Philosophy
+          {/* Section Header */}
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
+            <div>
+              <span className="text-[11px] font-bold uppercase tracking-widest text-[#287A78] block mb-2">
+                PRODUCTS
               </span>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-editorial font-medium text-[#081b2a] leading-tight">
-                Care designed around the person, not just the device.
+              <h2 className="text-3xl sm:text-4xl font-editorial font-medium text-[#102A34] tracking-tight">
+                Mobility solutions
               </h2>
             </div>
-            <div className="lg:col-span-7 space-y-6 text-base sm:text-lg text-slate-600 leading-relaxed font-normal pt-2">
-              <p>
-                A prosthesis or orthosis is only as effective as the clinical expertise, anatomical understanding, and ongoing care that accompanies it. Successful mobility outcomes require thorough evaluation, precision fitting, biomechanical alignment, guided training, and dedicated follow-up.
-              </p>
-              <p className="text-slate-500 text-sm sm:text-base">
-                At Precision Prosthetics and Orthotics, our goal is to help each individual achieve their personal functional potential—whether that is standing independently, walking with stability, returning to work, or pursuing daily activities with confidence.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 3. THREE LARGE EDITORIAL SERVICE BLOCKS (NOT 3 CARDS) */}
-      <section id="services-overview" className="py-24 lg:py-32 bg-[#faf9f6] border-b border-slate-200/70 scroll-mt-8">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-28 lg:space-y-36">
-          
-          {/* Header */}
-          <div className="max-w-2xl space-y-3">
-            <span className="text-xs font-bold uppercase tracking-widest text-slate-400">
-              Areas of Care
-            </span>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-editorial font-medium text-[#081b2a] tracking-tight">
-              Comprehensive disciplines tailored to your anatomy
-            </h2>
-          </div>
-
-          {/* Block 01: Prosthetics (Image Left, Text Right) */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
-            <div className="lg:col-span-7 relative group">
-              <div className="rounded-lg overflow-hidden border border-slate-200/80 aspect-[16/10] sm:aspect-[16/9] lg:aspect-[16/10] bg-slate-100">
-                <img
-                  src="https://images.unsplash.com/photo-1583912267670-6575ad472688?auto=format&fit=crop&w=1200&q=85"
-                  alt="Custom lower-limb prosthetic device fitting and socket evaluation"
-                  className="w-full h-full object-cover object-center img-editorial"
-                  referrerPolicy="no-referrer"
-                  loading="lazy"
-                />
-              </div>
-            </div>
-
-            <div className="lg:col-span-5 space-y-6">
-              <span className="text-4xl sm:text-5xl font-editorial font-light text-slate-400 block">
-                01
-              </span>
-              <div className="space-y-3">
-                <h3 className="text-3xl sm:text-4xl font-editorial font-medium text-[#081b2a]">
-                  Prosthetics
-                </h3>
-                <p className="text-base text-slate-600 leading-relaxed">
-                  Custom lower-limb and upper-limb prostheses designed for anatomical comfort, stability, and everyday mobility. Every socket is custom-sculpted and tested through diagnostic check socket protocols.
-                </p>
-              </div>
-
-              <div className="space-y-2 text-xs text-slate-600 border-l border-slate-300 pl-4 py-1">
-                <p>• Transtibial (Below-Knee) & Transfemoral (Above-Knee) Solutions</p>
-                <p>• Body-Powered & Myoelectric Upper-Limb Restorations</p>
-                <p>• Energy-Return Carbon Feet & Multi-Axis Knee Units</p>
-              </div>
-
-              <div className="pt-2">
-                <button
-                  onClick={() => navigateTo('prosthetics')}
-                  className="inline-flex items-center text-xs font-bold uppercase tracking-wider text-[#081b2a] hover:text-[#315c73] transition-colors group"
-                >
-                  <span>Explore Prosthetics</span>
-                  <ArrowRight className="w-3.5 h-3.5 ml-2 arrow-shift" aria-hidden="true" />
-                </button>
-              </div>
-            </div>
-          </div>
-
-          {/* Block 02: Orthotics (Reversed: Text Left, Image Right) */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
-            <div className="lg:col-span-5 space-y-6 order-2 lg:order-1">
-              <span className="text-4xl sm:text-5xl font-editorial font-light text-slate-400 block">
-                02
-              </span>
-              <div className="space-y-3">
-                <h3 className="text-3xl sm:text-4xl font-editorial font-medium text-[#081b2a]">
-                  Orthotics
-                </h3>
-                <p className="text-base text-slate-600 leading-relaxed">
-                  Precision bracing designed to stabilise, support, align, or improve physiological movement. Custom fabricated to manage neurological conditions, musculoskeletal weakness, and spinal stability.
-                </p>
-              </div>
-
-              <div className="space-y-2 text-xs text-slate-600 border-l border-slate-300 pl-4 py-1">
-                <p>• Custom AFOs (Ankle-Foot) & KAFOs (Knee-Ankle-Foot)</p>
-                <p>• Rigid & Semi-Rigid Spinal Orthoses (TLSO / LSO)</p>
-                <p>• Pediatric Dynamic Posture Bracing & Foot Orthoses</p>
-              </div>
-
-              <div className="pt-2">
-                <button
-                  onClick={() => navigateTo('orthotics')}
-                  className="inline-flex items-center text-xs font-bold uppercase tracking-wider text-[#081b2a] hover:text-[#315c73] transition-colors group"
-                >
-                  <span>Explore Orthotics</span>
-                  <ArrowRight className="w-3.5 h-3.5 ml-2 arrow-shift" aria-hidden="true" />
-                </button>
-              </div>
-            </div>
-
-            <div className="lg:col-span-7 relative group order-1 lg:order-2">
-              <div className="rounded-lg overflow-hidden border border-slate-200/80 aspect-[16/10] sm:aspect-[16/9] lg:aspect-[16/10] bg-slate-100">
-                <img
-                  src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1200&q=85"
-                  alt="Clinical orthotic brace fitting and biomechanical alignment measurement"
-                  className="w-full h-full object-cover object-center img-editorial"
-                  referrerPolicy="no-referrer"
-                  loading="lazy"
-                />
-              </div>
-            </div>
-          </div>
-
-          {/* Block 03: Rehabilitation (Asymmetrical Layout with Wide Image) */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
-            <div className="lg:col-span-7 relative group">
-              <div className="rounded-lg overflow-hidden border border-slate-200/80 aspect-[16/10] sm:aspect-[16/9] lg:aspect-[16/10] bg-slate-100">
-                <img
-                  src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=1200&q=85"
-                  alt="Gait training and balance rehabilitation in modern physical therapy facility"
-                  className="w-full h-full object-cover object-center img-editorial"
-                  referrerPolicy="no-referrer"
-                  loading="lazy"
-                />
-              </div>
-            </div>
-
-            <div className="lg:col-span-5 space-y-6">
-              <span className="text-4xl sm:text-5xl font-editorial font-light text-slate-400 block">
-                03
-              </span>
-              <div className="space-y-3">
-                <h3 className="text-3xl sm:text-4xl font-editorial font-medium text-[#081b2a]">
-                  Rehabilitation
-                </h3>
-                <p className="text-base text-slate-600 leading-relaxed">
-                  Structured gait coaching and physiological adaptation. Guiding patients from initial weight-bearing and parallel bar training to confident outdoor navigation.
-                </p>
-              </div>
-
-              <div className="space-y-2 text-xs text-slate-600 border-l border-slate-300 pl-4 py-1">
-                <p>• Step-by-Step Parallel Bar & Balance Drills</p>
-                <p>• Residual Limb Volume & Liner Hygiene Education</p>
-                <p>• Periodic Biomechanical & Wear Reviews</p>
-              </div>
-
-              <div className="pt-2">
-                <button
-                  onClick={() => navigateTo('rehabilitation')}
-                  className="inline-flex items-center text-xs font-bold uppercase tracking-wider text-[#081b2a] hover:text-[#315c73] transition-colors group"
-                >
-                  <span>Explore Rehabilitation</span>
-                  <ArrowRight className="w-3.5 h-3.5 ml-2 arrow-shift" aria-hidden="true" />
-                </button>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </section>
-
-      {/* 4. PROSTHETIC ENGINEERING SECTION */}
-      <section className="py-24 lg:py-32 bg-white border-b border-slate-200/70">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
-          
-          <div className="max-w-3xl space-y-4">
-            <span className="text-xs font-bold uppercase tracking-widest text-slate-400">
-              Technical Precision
-            </span>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-editorial font-medium text-[#081b2a] leading-tight">
-              Where clinical care meets precision engineering.
-            </h2>
-            <p className="text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
-              A high-performing prosthesis requires scientific socket design, micro-adjustable alignment, and matched component dynamics.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            
-            <div className="space-y-3 pb-4 border-b border-slate-200/80">
-              <span className="text-xs font-bold text-slate-400 tracking-wider">01</span>
-              <h3 className="text-lg font-bold text-[#081b2a]">Measurement & Scanning</h3>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                3D surface topology scanning and anatomical plaster cast impressions to capture bony contours and pressure-tolerant areas.
-              </p>
-            </div>
-
-            <div className="space-y-3 pb-4 border-b border-slate-200/80">
-              <span className="text-xs font-bold text-slate-400 tracking-wider">02</span>
-              <h3 className="text-lg font-bold text-[#081b2a]">Diagnostic Socket Trials</h3>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                Clear thermoform test sockets allow our clinicians to visually confirm skin contact and relieve pressure points before final lamination.
-              </p>
-            </div>
-
-            <div className="space-y-3 pb-4 border-b border-slate-200/80">
-              <span className="text-xs font-bold text-slate-400 tracking-wider">03</span>
-              <h3 className="text-lg font-bold text-[#081b2a]">Dynamic Alignment</h3>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                Laser bench calibration followed by active weight-bearing tuning to balance center-of-mass and ground reaction forces.
-              </p>
-            </div>
-
-            <div className="space-y-3 pb-4 border-b border-slate-200/80">
-              <span className="text-xs font-bold text-slate-400 tracking-wider">04</span>
-              <h3 className="text-lg font-bold text-[#081b2a]">Component Matching</h3>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                Scientific selection of carbon fiber feet, hydraulic or polycentric knees, and suspension sleeves calibrated to your activity level.
-              </p>
-            </div>
-
-          </div>
-
-          <div className="flex flex-wrap items-center gap-6 pt-4 text-xs">
-            {onOpenKLevelGuide && (
-              <button
-                onClick={onOpenKLevelGuide}
-                className="inline-flex items-center font-semibold text-[#081b2a] hover:text-[#315c73] transition-colors"
-              >
-                <span>Understand K-Level Mobility Classification</span>
-                <ArrowUpRight className="w-3.5 h-3.5 ml-1" />
-              </button>
-            )}
-            {onOpenPreVisitGuide && (
-              <button
-                onClick={onOpenPreVisitGuide}
-                className="inline-flex items-center font-semibold text-slate-500 hover:text-slate-800 transition-colors"
-              >
-                <span>Download First-Visit Clinical Guide</span>
-                <ArrowUpRight className="w-3.5 h-3.5 ml-1" />
-              </button>
-            )}
-          </div>
-
-        </div>
-      </section>
-
-      {/* 5. HUMAN STORY SECTION */}
-      <section className="py-24 lg:py-32 bg-[#faf9f6] border-b border-slate-200/70">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-            
-            <div className="lg:col-span-6 relative group">
-              <div className="rounded-lg overflow-hidden border border-slate-200/80 aspect-[4/3] bg-slate-100">
-                <img
-                  src="https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&fit=crop&w=1200&q=85"
-                  alt="Clinician guiding patient with empathy and hands-on gait support during rehabilitation"
-                  className="w-full h-full object-cover object-center img-editorial"
-                  referrerPolicy="no-referrer"
-                  loading="lazy"
-                />
-              </div>
-            </div>
-
-            <div className="lg:col-span-6 space-y-6">
-              <span className="text-xs font-bold uppercase tracking-widest text-slate-400">
-                Individualised Care
-              </span>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-editorial font-medium text-[#081b2a] leading-tight">
-                Every person moves differently.
-              </h2>
-              <p className="text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
-                That is why every assessment, fitting and rehabilitation plan begins with the individual. No two residual limbs or gait biomechanics are identical.
-              </p>
-              <p className="text-sm text-slate-500 leading-relaxed">
-                We work collaboratively with patients, families, and orthopedic surgeons to build solutions that fit seamlessly into daily routines, work environments, and long-term aspirations.
-              </p>
-
-              <div className="pt-2">
-                <button
-                  onClick={() => navigateTo('journey')}
-                  className="inline-flex items-center text-xs font-bold uppercase tracking-wider text-[#081b2a] hover:text-[#315c73] transition-colors group"
-                >
-                  <span>Explore the Patient Journey</span>
-                  <ArrowRight className="w-3.5 h-3.5 ml-2 arrow-shift" aria-hidden="true" />
-                </button>
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </section>
-
-      {/* 6. DARK FEATURE SECTION (Midnight Navy #081B2A for Cinematic Contrast) */}
-      <section className="py-24 lg:py-32 bg-[#081b2a] text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-            
-            <div className="lg:col-span-6 space-y-6">
-              <span className="text-xs font-bold uppercase tracking-widest text-sky-400">
-                Engineering Standard
-              </span>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-editorial font-medium tracking-tight text-white leading-tight">
-                Built around movement. <br />
-                <span className="italic text-slate-300">Refined around you.</span>
-              </h2>
-              <p className="text-base sm:text-lg text-slate-300 leading-relaxed font-normal">
-                Modern prosthetic technology pairs advanced lightweight composites with physiological alignment. The result is a device that feels like a natural extension of your body.
-              </p>
-              
-              <div className="pt-4">
-                <button
-                  onClick={onOpenConsultation}
-                  className="inline-flex items-center justify-center px-7 py-3.5 rounded-lg text-xs font-bold uppercase tracking-wider text-[#081b2a] bg-white hover:bg-slate-100 transition-colors shadow-xs group"
-                >
-                  <span>Request Clinical Evaluation</span>
-                  <ArrowRight className="w-3.5 h-3.5 ml-2 arrow-shift text-[#081b2a]" aria-hidden="true" />
-                </button>
-              </div>
-            </div>
-
-            <div className="lg:col-span-6">
-              <div className="rounded-lg overflow-hidden border border-slate-700/80 aspect-[16/11] bg-slate-900 group">
-                <img
-                  src="https://images.unsplash.com/photo-1581093458791-9f3c3900df4b?auto=format&fit=crop&w=1200&q=85"
-                  alt="Precision engineering craftsmanship of high-performance carbon prosthetic componentry"
-                  className="w-full h-full object-cover object-center img-editorial"
-                  referrerPolicy="no-referrer"
-                  loading="lazy"
-                />
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </section>
-
-      {/* 7. PATIENT JOURNEY (Editorial Process) */}
-      <section className="py-24 lg:py-32 bg-white border-b border-slate-200/70">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
-          
-          <div className="max-w-3xl space-y-4">
-            <span className="text-xs font-bold uppercase tracking-widest text-slate-400">
-              Structured Pathway
-            </span>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-editorial font-medium text-[#081b2a] leading-tight">
-              A transparent, step-by-step clinical journey
-            </h2>
-            <p className="text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
-              From your initial consultation to long-term follow-up, our 7-stage pathway ensures complete comfort, accurate alignment, and confidence.
-            </p>
-          </div>
-
-          {/* 7 Editorial Steps */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-7 gap-6">
-            {[
-              { num: '01', title: 'Consultation', desc: 'Understanding your medical history, lifestyle, and functional mobility goals.' },
-              { num: '02', title: 'Assessment', desc: 'In-depth residual limb evaluation, range of motion, and strength profiling.' },
-              { num: '03', title: 'Planning', desc: 'Selecting socket geometry, componentry, and biomechanical specifications.' },
-              { num: '04', title: 'Measurement', desc: '3D anatomical scanning or plaster casting for millimeter-accurate fabrication.' },
-              { num: '05', title: 'Check Socket', desc: 'Visual verification of pressure distribution via transparent test socket.' },
-              { num: '06', title: 'Gait Training', desc: 'Parallel bar coaching, balance development, and everyday adaptation.' },
-              { num: '07', title: 'Follow-Up', desc: 'Ongoing reviews for limb volume shifts, socket adjustments, and wear inspection.' },
-            ].map((step, idx) => (
-              <div key={idx} className="space-y-3 pb-6 border-b lg:border-b-0 lg:border-t border-slate-200/80 lg:pt-6">
-                <span className="text-2xl font-editorial font-light text-slate-400 block">
-                  {step.num}
-                </span>
-                <h3 className="text-base font-bold text-[#081b2a]">
-                  {step.title}
-                </h3>
-                <p className="text-xs text-slate-600 leading-relaxed">
-                  {step.desc}
-                </p>
-              </div>
-            ))}
-          </div>
-
-          <div className="pt-4">
             <button
-              onClick={() => navigateTo('journey')}
-              className="inline-flex items-center text-xs font-bold uppercase tracking-wider text-[#081b2a] hover:text-[#315c73] transition-colors group"
+              onClick={() => navigateTo('products')}
+              className="inline-flex items-center text-xs font-bold text-[#287A78] hover:text-[#102A34] transition-colors group self-start sm:self-auto"
             >
-              <span>Read Full Patient Journey Guide</span>
-              <ArrowRight className="w-3.5 h-3.5 ml-2 arrow-shift" aria-hidden="true" />
+              <span>View All Products</span>
+              <ArrowRight className="w-3.5 h-3.5 ml-1.5 transition-transform group-hover:translate-x-1" />
             </button>
           </div>
 
+          {/* Products Grid (Max 3) */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+            {featuredProducts.map((prod) => (
+              <div
+                key={prod.id}
+                className="group bg-white rounded-2xl overflow-hidden border border-[#A8B2B5]/30 hover:border-[#287A78]/50 shadow-xs hover:shadow-lg transition-all duration-300 flex flex-col"
+              >
+                {/* Product Image + Quick View Button */}
+                <div className="relative aspect-4/3 bg-[#EDF2F1] overflow-hidden">
+                  <img
+                    src={prod.featuredImage}
+                    alt={prod.imageAltText || prod.name}
+                    referrerPolicy="no-referrer"
+                    className="w-full h-full object-cover group-hover:scale-103 transition-transform duration-500"
+                  />
+                  {/* Category Pill */}
+                  <div className="absolute top-3 left-3">
+                    <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#102A34]/80 text-[#F6F5F1] backdrop-blur-xs">
+                      {prod.category}
+                    </span>
+                  </div>
+                  {/* Quick View Button */}
+                  <button
+                    onClick={() => setSelectedProduct(prod)}
+                    className="absolute bottom-3 right-3 p-2 rounded-lg bg-white/90 text-[#102A34] hover:bg-[#102A34] hover:text-[#F6F5F1] shadow-md transition-all opacity-90 sm:opacity-0 sm:group-hover:opacity-100"
+                    title="Quick view product details"
+                    aria-label={`Quick view ${prod.name}`}
+                  >
+                    <Eye className="w-4 h-4" />
+                  </button>
+                </div>
+
+                {/* Details */}
+                <div className="p-6 flex-1 flex flex-col justify-between">
+                  <div className="space-y-2">
+                    <h3 className="text-base font-bold text-[#102A34] line-clamp-1 group-hover:text-[#287A78] transition-colors">
+                      {prod.name}
+                    </h3>
+                    <p className="text-xs text-[#5D6B70] leading-relaxed line-clamp-2">
+                      {prod.shortDescription}
+                    </p>
+                  </div>
+
+                  <div className="pt-5 border-t border-[#A8B2B5]/20 flex items-center justify-between">
+                    <button
+                      onClick={() => setSelectedProduct(prod)}
+                      className="inline-flex items-center text-xs font-bold text-[#287A78] hover:text-[#102A34] transition-colors"
+                    >
+                      <span>View Details</span>
+                      <ArrowRight className="w-3.5 h-3.5 ml-1" />
+                    </button>
+                    <button
+                      onClick={() => onOpenConsultation(prod.name)}
+                      className="text-[11px] font-semibold text-[#5D6B70] hover:text-[#102A34] transition-colors"
+                    >
+                      Enquire
+                    </button>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* 8. PATIENT SUCCESS STORIES & RECOVERY OUTCOMES */}
-      <PatientSuccessStories onOpenConsultation={onOpenConsultation} />
-
-      {/* 9. WHY PRECISION (Large Heading Left, Editorial List Right) */}
-      <section className="py-24 lg:py-32 bg-[#faf9f6] border-b border-slate-200/70">
+      {/* -------------------------------------------------------------
+          05. SIMPLIFIED 4-STEP PATIENT JOURNEY
+      -------------------------------------------------------------- */}
+      <section 
+        className="py-20 lg:py-24 bg-[#EDF2F1] border-b border-[#A8B2B5]/30"
+        aria-label="Patient Journey"
+      >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-            
-            <div className="lg:col-span-5 space-y-4">
-              <span className="text-xs font-bold uppercase tracking-widest text-slate-400">
-                Clinical Principles
+          {/* Section Header */}
+          <div className="max-w-2xl mb-14">
+            <span className="text-[11px] font-bold uppercase tracking-widest text-[#287A78] block mb-2">
+              PATIENT JOURNEY
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-editorial font-medium text-[#102A34] tracking-tight">
+              A guided path to independent mobility.
+            </h2>
+          </div>
+
+          {/* 4 Macro Stages Connected by Subtle Line */}
+          <div className="relative">
+            {/* Desktop Connector Line */}
+            <div className="hidden lg:block absolute top-7 left-8 right-8 h-[2px] bg-[#A8B2B5]/40 -z-0" />
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 relative z-10">
+              
+              {/* Step 01 */}
+              <div className="bg-white lg:bg-transparent p-6 lg:p-0 rounded-xl lg:rounded-none border lg:border-none border-[#A8B2B5]/30 space-y-3">
+                <div className="w-12 h-12 rounded-full bg-[#102A34] text-[#F6F5F1] font-mono font-bold flex items-center justify-center text-sm shadow-xs border-2 border-white lg:border-[#EDF2F1]">
+                  01
+                </div>
+                <h3 className="text-base font-bold text-[#102A34]">
+                  Consultation
+                </h3>
+                <p className="text-xs text-[#5D6B70] leading-relaxed">
+                  Initial discussion of your mobility goals, medical history, and everyday functional needs.
+                </p>
+              </div>
+
+              {/* Step 02 */}
+              <div className="bg-white lg:bg-transparent p-6 lg:p-0 rounded-xl lg:rounded-none border lg:border-none border-[#A8B2B5]/30 space-y-3">
+                <div className="w-12 h-12 rounded-full bg-[#102A34] text-[#F6F5F1] font-mono font-bold flex items-center justify-center text-sm shadow-xs border-2 border-white lg:border-[#EDF2F1]">
+                  02
+                </div>
+                <h3 className="text-base font-bold text-[#102A34]">
+                  Assessment &amp; Planning
+                </h3>
+                <p className="text-xs text-[#5D6B70] leading-relaxed">
+                  Comprehensive limb measurements, anatomical evaluation, and personalized device architecture.
+                </p>
+              </div>
+
+              {/* Step 03 */}
+              <div className="bg-white lg:bg-transparent p-6 lg:p-0 rounded-xl lg:rounded-none border lg:border-none border-[#A8B2B5]/30 space-y-3">
+                <div className="w-12 h-12 rounded-full bg-[#287A78] text-[#F6F5F1] font-mono font-bold flex items-center justify-center text-sm shadow-xs border-2 border-white lg:border-[#EDF2F1]">
+                  03
+                </div>
+                <h3 className="text-base font-bold text-[#102A34]">
+                  Fitting &amp; Rehabilitation
+                </h3>
+                <p className="text-xs text-[#5D6B70] leading-relaxed">
+                  Diagnostic socket verification, dynamic gait alignment, and clinician-guided mobility coaching.
+                </p>
+              </div>
+
+              {/* Step 04 */}
+              <div className="bg-white lg:bg-transparent p-6 lg:p-0 rounded-xl lg:rounded-none border lg:border-none border-[#A8B2B5]/30 space-y-3">
+                <div className="w-12 h-12 rounded-full bg-[#102A34] text-[#F6F5F1] font-mono font-bold flex items-center justify-center text-sm shadow-xs border-2 border-white lg:border-[#EDF2F1]">
+                  04
+                </div>
+                <h3 className="text-base font-bold text-[#102A34]">
+                  Follow-Up
+                </h3>
+                <p className="text-xs text-[#5D6B70] leading-relaxed">
+                  Scheduled follow-ups to adapt to limb changes, maintain components, and ensure long-term comfort.
+                </p>
+              </div>
+
+            </div>
+          </div>
+
+          {/* Journey Action Link */}
+          <div className="mt-12 pt-6 border-t border-[#A8B2B5]/30">
+            <button
+              onClick={() => navigateTo('journey')}
+              className="inline-flex items-center text-xs font-bold text-[#102A34] hover:text-[#287A78] transition-colors group"
+            >
+              <span>View Complete Patient Journey</span>
+              <ArrowRight className="w-3.5 h-3.5 ml-1.5 transition-transform group-hover:translate-x-1 text-[#287A78]" />
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* -------------------------------------------------------------
+          06. TESTIMONIALS (Max 3 Approved Testimonials)
+      -------------------------------------------------------------- */}
+      <section 
+        className="py-20 lg:py-24 border-b border-[#A8B2B5]/30"
+        aria-label="Patient Testimonials"
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          {/* Header */}
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
+            <div>
+              <span className="text-[11px] font-bold uppercase tracking-widest text-[#287A78] block mb-2">
+                PATIENT STORIES
               </span>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-editorial font-medium text-[#081b2a] leading-tight">
-                Why Precision?
+              <h2 className="text-3xl sm:text-4xl font-editorial font-medium text-[#102A34] tracking-tight">
+                Experiences from our patients
               </h2>
-              <p className="text-base text-slate-600 leading-relaxed font-normal">
-                We adhere strictly to evidence-based clinical protocols, avoiding marketing exaggeration and prioritizing long-term patient comfort.
-              </p>
+            </div>
+            <button
+              onClick={() => navigateTo('testimonials')}
+              className="inline-flex items-center text-xs font-bold text-[#287A78] hover:text-[#102A34] transition-colors group self-start sm:self-auto"
+            >
+              <span>View All Patient Stories</span>
+              <ArrowRight className="w-3.5 h-3.5 ml-1.5 transition-transform group-hover:translate-x-1" />
+            </button>
+          </div>
+
+          {/* 3 Testimonials */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+            {patientTestimonials.map((item) => (
+              <div
+                key={item.id}
+                onClick={() => setSelectedTestimonial(item)}
+                className="group cursor-pointer bg-white rounded-2xl p-6 sm:p-7 border border-[#A8B2B5]/30 hover:border-[#287A78]/50 shadow-xs hover:shadow-lg transition-all duration-300 flex flex-col justify-between"
+              >
+                <div className="space-y-4">
+                  {/* Rating + Quote icon */}
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center text-amber-500">
+                      {Array.from({ length: item.rating || 5 }).map((_, i) => (
+                        <Star key={i} className="w-3.5 h-3.5 fill-current" />
+                      ))}
+                    </div>
+                    <Quote className="w-4 h-4 text-[#287A78]/50 group-hover:text-[#287A78] transition-colors" />
+                  </div>
+
+                  {/* Short Quote */}
+                  <p className="text-xs sm:text-sm text-[#15282F] leading-relaxed line-clamp-4 italic">
+                    "{item.quote}"
+                  </p>
+                </div>
+
+                {/* Patient Bio */}
+                <div className="pt-6 mt-4 border-t border-[#A8B2B5]/20 flex items-center justify-between">
+                  <div>
+                    <h4 className="text-xs font-bold text-[#102A34] group-hover:text-[#287A78] transition-colors">
+                      {item.name}
+                    </h4>
+                    <p className="text-[11px] text-[#5D6B70]">
+                      {item.service} {item.city ? `• ${item.city}` : ''}
+                    </p>
+                  </div>
+                  <span className="text-[11px] font-semibold text-[#287A78] group-hover:underline">
+                    Read Story
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* -------------------------------------------------------------
+          07. FINAL CONSULTATION CTA
+      -------------------------------------------------------------- */}
+      <section 
+        className="py-20 lg:py-24 bg-[#102A34] text-[#F6F5F1]"
+        aria-label="Request Consultation"
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <div className="max-w-2xl mx-auto space-y-6">
+            <span className="text-[11px] font-bold uppercase tracking-widest text-[#75AAA7] block">
+              START YOUR JOURNEY
+            </span>
+
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-editorial font-medium tracking-tight text-[#F6F5F1] leading-tight">
+              Your next step starts with a conversation.
+            </h2>
+
+            <p className="text-xs sm:text-sm text-[#F6F5F1]/80 max-w-lg mx-auto leading-relaxed">
+              Speak with our clinical team about your prosthetic, orthotic or rehabilitation needs.
+            </p>
+
+            {/* Interactive Actions */}
+            <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
+              <button
+                type="button"
+                onClick={() => onOpenConsultation()}
+                id="cta-book-consultation"
+                className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3.5 rounded-lg text-xs font-bold uppercase tracking-wider text-[#102A34] bg-[#F6F5F1] hover:bg-white transition-colors shadow-md group"
+              >
+                <span>Book a Consultation</span>
+                <ArrowRight className="w-4 h-4 ml-2 transition-transform group-hover:translate-x-1" />
+              </button>
+
+              <div className="w-full sm:w-auto">
+                <WhatsAppAction 
+                  customLabel="WhatsApp Us"
+                  buttonClassName="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3.5 rounded-lg text-xs font-bold bg-[#25D366] hover:bg-[#1ebd59] text-white transition-colors shadow-md"
+                />
+              </div>
             </div>
 
-            <div className="lg:col-span-7 divide-y divide-slate-200/80">
-              
-              <div className="py-5 first:pt-0 space-y-1.5">
-                <div className="flex items-baseline space-x-4">
-                  <span className="text-sm font-bold text-slate-400">01</span>
-                  <h3 className="text-lg font-bold text-[#081b2a]">Personalised Assessment</h3>
-                </div>
-                <p className="text-xs text-slate-600 pl-8 leading-relaxed">
-                  Comprehensive anatomical examination and lifestyle profiling before selecting any device.
-                </p>
-              </div>
-
-              <div className="py-5 space-y-1.5">
-                <div className="flex items-baseline space-x-4">
-                  <span className="text-sm font-bold text-slate-400">02</span>
-                  <h3 className="text-lg font-bold text-[#081b2a]">Precision Fitting</h3>
-                </div>
-                <p className="text-xs text-slate-600 pl-8 leading-relaxed">
-                  Custom diagnostic check socket trials to visually verify pressure relief over sensitive bony anatomy.
-                </p>
-              </div>
-
-              <div className="py-5 space-y-1.5">
-                <div className="flex items-baseline space-x-4">
-                  <span className="text-sm font-bold text-slate-400">03</span>
-                  <h3 className="text-lg font-bold text-[#081b2a]">Clinical Alignment</h3>
-                </div>
-                <p className="text-xs text-slate-600 pl-8 leading-relaxed">
-                  Dynamic bench and gait alignment ensuring optimal weight distribution and joint preservation.
-                </p>
-              </div>
-
-              <div className="py-5 space-y-1.5">
-                <div className="flex items-baseline space-x-4">
-                  <span className="text-sm font-bold text-slate-400">04</span>
-                  <h3 className="text-lg font-bold text-[#081b2a]">Rehabilitation Support</h3>
-                </div>
-                <p className="text-xs text-slate-600 pl-8 leading-relaxed">
-                  Guided gait training, skin care education, and gradual adaptation to real-world environments.
-                </p>
-              </div>
-
-              <div className="py-5 last:pb-0 space-y-1.5">
-                <div className="flex items-baseline space-x-4">
-                  <span className="text-sm font-bold text-slate-400">05</span>
-                  <h3 className="text-lg font-bold text-[#081b2a]">Continued Follow-Up</h3>
-                </div>
-                <p className="text-xs text-slate-600 pl-8 leading-relaxed">
-                  Structured post-fitting reviews to manage limb volume fluctuations, component wear, and socket refits.
-                </p>
-              </div>
-
+            {/* Small tertiary action */}
+            <div className="pt-2">
+              <LocationAction 
+                buttonClassName="text-xs font-semibold text-[#75AAA7] hover:text-[#F6F5F1] transition-colors"
+                customLabel="Get Directions to Clinic →"
+                align="center"
+              />
             </div>
 
           </div>
         </div>
       </section>
 
-      {/* 9. CONSULTATION SECTION */}
-      <ConsultationCTA
-        onOpenConsultation={onOpenConsultation}
-        setActiveTab={setActiveTab}
-        title="Your next step starts with a conversation."
-        subtitle="Speak with our clinical team about your prosthetic, orthotic or rehabilitation needs."
+      {/* -------------------------------------------------------------
+          MODALS FOR QUICK VIEW & COMPLETE TESTIMONIAL
+      -------------------------------------------------------------- */}
+      <ProductQuickViewModal
+        product={selectedProduct}
+        isOpen={!!selectedProduct}
+        onClose={() => setSelectedProduct(null)}
+        onViewFullProduct={(prod) => {
+          setSelectedProduct(null);
+          navigateTo('products');
+        }}
+        onAskAboutProduct={(prodName) => {
+          setSelectedProduct(null);
+          onOpenConsultation(prodName);
+        }}
+      />
+
+      <TestimonialDetailModal
+        testimonial={selectedTestimonial}
+        isOpen={!!selectedTestimonial}
+        onClose={() => setSelectedTestimonial(null)}
+        onOpenConsultation={() => {
+          setSelectedTestimonial(null);
+          onOpenConsultation();
+        }}
       />
 
     </div>

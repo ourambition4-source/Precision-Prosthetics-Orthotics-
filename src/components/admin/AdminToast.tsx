@@ -12,6 +12,7 @@ export interface ToastMessage {
 
 interface ToastContextValue {
   showToast: (title: string, description?: string, type?: ToastType) => void;
+  addToast: (title: string, descriptionOrType?: string | ToastType, type?: ToastType) => void;
 }
 
 const ToastContext = createContext<ToastContextValue | null>(null);
@@ -30,12 +31,20 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     }, 4000);
   }, []);
 
+  const addToast = useCallback((title: string, descriptionOrType?: string | ToastType, maybeType?: ToastType) => {
+    if (descriptionOrType === 'success' || descriptionOrType === 'error' || descriptionOrType === 'info') {
+      showToast(title, undefined, descriptionOrType);
+    } else {
+      showToast(title, descriptionOrType, maybeType || 'success');
+    }
+  }, [showToast]);
+
   const removeToast = (id: string) => {
     setToasts((prev) => prev.filter((t) => t.id !== id));
   };
 
   return (
-    <ToastContext.Provider value={{ showToast }}>
+    <ToastContext.Provider value={{ showToast, addToast }}>
       {children}
       
       {/* Toast Render Container */}
@@ -43,30 +52,31 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         {toasts.map((toast) => (
           <div
             key={toast.id}
-            className={`pointer-events-auto p-4 rounded-xl shadow-xl border flex items-start space-x-3 transition-all transform translate-y-0 duration-300 animate-in fade-in slide-in-from-bottom-3 ${
+            className={`pointer-events-auto p-3.5 sm:p-4 rounded-xl shadow-xl border flex items-start space-x-3 transition-all transform translate-y-0 duration-300 animate-in fade-in slide-in-from-bottom-3 ${
               toast.type === 'success'
-                ? 'bg-[#0f293d] text-white border-emerald-500/40 shadow-emerald-950/20'
+                ? 'bg-[#102A34] text-[#F6F5F1] border-[#287A78]/60 shadow-[#102A34]/30'
                 : toast.type === 'error'
-                ? 'bg-[#2a0e14] text-white border-rose-500/40 shadow-rose-950/20'
-                : 'bg-[#081b2a] text-white border-sky-500/40 shadow-sky-950/20'
+                ? 'bg-[#2a0e14] text-[#F6F5F1] border-rose-500/50 shadow-rose-950/20'
+                : 'bg-[#102A34] text-[#F6F5F1] border-[#75AAA7]/50 shadow-[#102A34]/30'
             }`}
           >
             <div className="flex-shrink-0 mt-0.5">
-              {toast.type === 'success' && <CheckCircle2 className="w-5 h-5 text-emerald-400" />}
-              {toast.type === 'error' && <AlertCircle className="w-5 h-5 text-rose-400" />}
-              {toast.type === 'info' && <Info className="w-5 h-5 text-sky-400" />}
+              {toast.type === 'success' && <CheckCircle2 className="w-4 h-4 sm:w-5 sm:h-5 text-[#287A78]" />}
+              {toast.type === 'error' && <AlertCircle className="w-4 h-4 sm:w-5 sm:h-5 text-rose-400" />}
+              {toast.type === 'info' && <Info className="w-4 h-4 sm:w-5 sm:h-5 text-[#75AAA7]" />}
             </div>
             
             <div className="flex-1 text-xs">
-              <div className="font-semibold text-slate-100">{toast.title}</div>
+              <div className="font-semibold text-[#F6F5F1]">{toast.title}</div>
               {toast.description && (
-                <div className="text-slate-300 mt-0.5 leading-relaxed">{toast.description}</div>
+                <div className="text-[#A8B2B5] mt-0.5 leading-relaxed">{toast.description}</div>
               )}
             </div>
 
             <button
               onClick={() => removeToast(toast.id)}
-              className="text-slate-400 hover:text-white transition-colors p-1"
+              className="text-[#A8B2B5] hover:text-white transition-colors p-1"
+              aria-label="Dismiss notification"
             >
               <X className="w-3.5 h-3.5" />
             </button>
@@ -82,12 +92,16 @@ export const AdminToastProvider = ToastProvider;
 export const useAdminToast = () => {
   const context = useContext(ToastContext);
   if (!context) {
-    // Fallback if rendered outside provider
     return {
-      showToast: (title: string) => {
-        console.log(`[Toast]: ${title}`);
+      showToast: (title: string, description?: string, type?: ToastType) => {
+        console.log(`[Toast ${type || 'info'}]: ${title} - ${description || ''}`);
+      },
+      addToast: (title: string, descriptionOrType?: string | ToastType, type?: ToastType) => {
+        console.log(`[Toast ${type || descriptionOrType || 'info'}]: ${title}`);
       }
     };
   }
   return context;
 };
+
+export const useToast = useAdminToast;

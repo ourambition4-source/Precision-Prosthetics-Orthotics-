@@ -17,6 +17,7 @@ import {
   ChevronRight
 } from 'lucide-react';
 import { AdminUser } from '../../types';
+import { Logo } from '../Logo';
 
 export type AdminTab = 
   | 'dashboard' 
@@ -31,14 +32,19 @@ export type AdminTab =
 interface AdminSidebarProps {
   currentTab: AdminTab;
   onSelectTab: (tab: AdminTab) => void;
-  currentUser: AdminUser;
-  onLogout: () => void;
-  onViewPublicSite: () => void;
-  pendingTestimonialsCount: number;
-  newEnquiriesCount: number;
-  totalProductsCount: number;
-  isMobileOpen: boolean;
-  onCloseMobile: () => void;
+  currentUser?: AdminUser | null;
+  onLogout?: () => void;
+  onViewPublicSite?: () => void;
+  onExitToSite?: () => void;
+  pendingReviewsCount?: number;
+  pendingTestimonialsCount?: number;
+  newLeadsCount?: number;
+  newEnquiriesCount?: number;
+  totalProductsCount?: number;
+  isOpen?: boolean;
+  isMobileOpen?: boolean;
+  onClose?: () => void;
+  onCloseMobile?: () => void;
 }
 
 export const AdminSidebar: React.FC<AdminSidebarProps> = ({
@@ -47,12 +53,30 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
   currentUser,
   onLogout,
   onViewPublicSite,
+  onExitToSite,
+  pendingReviewsCount,
   pendingTestimonialsCount,
+  newLeadsCount,
   newEnquiriesCount,
-  totalProductsCount,
+  totalProductsCount = 0,
+  isOpen,
   isMobileOpen,
+  onClose,
   onCloseMobile
 }) => {
+  const effectiveUser = {
+    id: currentUser?.id || 'admin-1',
+    name: currentUser?.name || 'Dr. Rajesh Patel',
+    email: currentUser?.email || 'admin@precisionprosthetics.in',
+    role: currentUser?.role || 'admin'
+  };
+
+  const handleExit = onExitToSite || onViewPublicSite || (() => {});
+  const handleClose = onClose || onCloseMobile || (() => {});
+  const mobileVisible = Boolean(isOpen ?? isMobileOpen);
+  const pendingReviews = pendingTestimonialsCount ?? pendingReviewsCount ?? 0;
+  const newLeads = newEnquiriesCount ?? newLeadsCount ?? 0;
+  const userRole = effectiveUser.role || 'admin';
   const navItems: {
     id: AdminTab;
     label: string;
@@ -75,8 +99,8 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
       id: 'testimonials',
       label: 'Patient Testimonials',
       icon: MessageSquareQuote,
-      badge: pendingTestimonialsCount > 0 
-        ? { count: pendingTestimonialsCount, color: 'bg-amber-500 text-slate-950 font-bold animate-pulse' } 
+      badge: pendingReviews > 0 
+        ? { count: pendingReviews, color: 'bg-amber-500 text-slate-950 font-bold animate-pulse' } 
         : undefined
     },
     {
@@ -93,8 +117,8 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
       id: 'consultations',
       label: 'Consultations & Leads',
       icon: CalendarCheck,
-      badge: newEnquiriesCount > 0 
-        ? { count: newEnquiriesCount, color: 'bg-emerald-500 text-white font-bold' } 
+      badge: newLeads > 0 
+        ? { count: newLeads, color: 'bg-emerald-500 text-white font-bold' } 
         : undefined
     },
     {
@@ -112,43 +136,33 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
 
   const filteredNavItems = navItems.filter((item) => {
     if (!item.roles) return true;
-    return item.roles.includes(currentUser.role);
+    return item.roles.includes(userRole);
   });
 
   return (
     <>
       {/* Mobile Backdrop */}
-      {isMobileOpen && (
+      {mobileVisible && (
         <div 
           className="fixed inset-0 bg-slate-950/70 z-40 lg:hidden backdrop-blur-xs"
-          onClick={onCloseMobile}
+          onClick={handleClose}
         />
       )}
 
       {/* Sidebar Container */}
       <aside 
         className={`fixed top-0 bottom-0 left-0 z-50 w-64 bg-[#081b2a] text-slate-300 border-r border-slate-800 flex flex-col transition-transform duration-300 ease-in-out lg:translate-x-0 ${
-          isMobileOpen ? 'translate-x-0' : '-translate-x-full'
+          mobileVisible ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
         {/* Brand Header */}
-        <div className="p-5 border-b border-slate-800/80 flex items-center justify-between">
-          <div className="flex items-center space-x-3">
-            <div className="w-9 h-9 rounded-xl bg-sky-500/20 text-sky-400 border border-sky-400/30 flex items-center justify-center font-bold text-base shadow-inner">
-              P
-            </div>
-            <div>
-              <h1 className="text-sm font-bold text-white tracking-tight leading-tight">
-                Precision P&O
-              </h1>
-              <p className="text-[11px] font-medium text-sky-400 uppercase tracking-wider">
-                Clinical CMS
-              </p>
-            </div>
+        <div className="p-4 border-b border-slate-800/80 flex items-center justify-between">
+          <div className="flex items-center space-x-2">
+            <Logo variant="white" size="sm" />
           </div>
 
           <button
-            onClick={onCloseMobile}
+            onClick={handleClose}
             className="p-1.5 text-slate-400 hover:text-white lg:hidden rounded-lg hover:bg-slate-800"
           >
             <X className="w-5 h-5" />
@@ -159,23 +173,23 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
         <div className="p-4 mx-3 my-3 rounded-xl bg-slate-900/80 border border-slate-800 flex items-center justify-between">
           <div className="flex items-center space-x-3 min-w-0">
             <div className="w-8 h-8 rounded-full bg-sky-600/30 border border-sky-500/40 text-sky-300 flex items-center justify-center font-bold text-xs flex-shrink-0">
-              {currentUser.name.charAt(0)}
+              {(effectiveUser.name || 'Admin').charAt(0)}
             </div>
             <div className="min-w-0 flex-1">
               <div className="text-xs font-semibold text-white truncate">
-                {currentUser.name}
+                {effectiveUser.name || 'Administrator'}
               </div>
               <div className="text-[10px] text-slate-400 truncate">
-                {currentUser.email}
+                {effectiveUser.email || 'admin@precisionprosthetics.in'}
               </div>
             </div>
           </div>
           <span className={`px-2 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider ${
-            currentUser.role === 'admin' 
+            effectiveUser.role === 'admin' 
               ? 'bg-sky-500/20 text-sky-300 border border-sky-500/30' 
               : 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
           }`}>
-            {currentUser.role}
+            {effectiveUser.role}
           </span>
         </div>
 
@@ -190,7 +204,7 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
                 key={item.id}
                 onClick={() => {
                   onSelectTab(item.id);
-                  onCloseMobile();
+                  handleClose();
                 }}
                 className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold transition-all group ${
                   isActive
@@ -218,7 +232,7 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
         {/* Footer Actions */}
         <div className="p-3 border-t border-slate-800 space-y-1 bg-slate-950/40">
           <button
-            onClick={onViewPublicSite}
+            onClick={handleExit}
             className="w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-medium text-slate-400 hover:text-white hover:bg-slate-900 transition-colors"
           >
             <div className="flex items-center space-x-2.5">
@@ -228,13 +242,15 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
             <ChevronRight className="w-3.5 h-3.5 text-slate-500" />
           </button>
 
-          <button
-            onClick={onLogout}
-            className="w-full flex items-center space-x-2.5 px-3 py-2 rounded-lg text-xs font-semibold text-rose-400 hover:text-rose-300 hover:bg-rose-950/30 transition-colors"
-          >
-            <LogOut className="w-4 h-4" />
-            <span>Sign Out of CMS</span>
-          </button>
+          {onLogout && (
+            <button
+              onClick={onLogout}
+              className="w-full flex items-center space-x-2.5 px-3 py-2 rounded-lg text-xs font-semibold text-rose-400 hover:text-rose-300 hover:bg-rose-950/30 transition-colors"
+            >
+              <LogOut className="w-4 h-4" />
+              <span>Sign Out of CMS</span>
+            </button>
+          )}
         </div>
       </aside>
     </>

@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="100%" height="100%" fill="none">
+  <!-- PRECIZON Official Brand Logo -->
+  
+  <!-- Emblem Group -->
+  <g transform="translate(180, 70)">
+    <!-- Head (Vibrant Lime Green #8DC63F) -->
+    <circle cx="170" cy="95" r="30" fill="#8DC63F" />
+
+    <!-- Torso, Soaring Wing Arm, and Forward Leg (Vibrant Lime Green #8DC63F) -->
+    <path 
+      d="M 148,82 
+         C 134,80 102,68 62,40 
+         C 46,28 32,40 38,58 
+         C 52,98 88,152 108,195 
+         C 126,236 122,258 106,298 
+         C 98,318 104,330 118,330 
+         C 130,330 148,318 162,284 
+         C 188,222 208,162 196,120 
+         C 190,100 172,86 148,82 Z" 
+      fill="#8DC63F" 
+    />
+
+    <!-- Right Gesture Arm (Vibrant Lime Green #8DC63F) -->
+    <path 
+      d="M 194,122 
+         C 204,126 220,136 224,148 
+         C 226,158 218,170 204,166 
+         C 192,162 186,148 184,136 Z" 
+      fill="#8DC63F" 
+    />
+
+    <!-- Trailing Biomechanical Prosthetic / Orthotic Limb (Deep Medical Teal #23889B) -->
+    <!-- Distinct diagonal cut/boundary creating the soaring prosthetic angle -->
+    <path 
+      d="M 152,246 
+         L 196,328 
+         C 206,344 220,352 224,338 
+         C 228,322 216,268 178,214 
+         Z" 
+      fill="#23889B" 
+    />
+  </g>
+
+  <!-- Typography: PRECIZON Wordmark -->
+  <g transform="translate(300, 460)" text-anchor="middle">
+    <!-- P R E C I Z O N -->
+    <text 
+      x="0" 
+      y="0" 
+      font-family="'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif" 
+      font-size="64" 
+      font-weight="800" 
+      fill="#23889B" 
+      letter-spacing="9"
+    >
+      PRECIZON
+    </text>
+
+    <!-- Signature Dual Contact Dots above right pillar of N -->
+    <!-- Left Dot: Lime Green (#8DC63F) -->
+    <circle cx="218" cy="-68" r="6.5" fill="#8DC63F" />
+    <!-- Right Dot: Teal (#23889B) -->
+    <circle cx="236" cy="-68" r="6.5" fill="#23889B" />
+
+    <!-- Subtitle: PROSTHETICS & ORTHOTICS -->
+    <text 
+      x="0" 
+      y="38" 
+      font-family="'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif" 
+      font-size="19" 
+      font-weight="600" 
+      fill="#182126" 
+      letter-spacing="7"
+    >
+      PROSTHETICS &amp; ORTHOTICS
+    </text>
+  </g>
+</svg>

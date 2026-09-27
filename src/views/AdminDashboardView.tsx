@@ -266,15 +266,19 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
       {/* Sidebar */}
       <AdminSidebar
         currentTab={currentTab}
+        currentUser={currentUser}
+        onLogout={onLogout}
         onSelectTab={(tab) => {
           setCurrentTab(tab);
           setSidebarOpen(false);
         }}
         pendingReviewsCount={pendingTestimonialsCount}
         newLeadsCount={newEnquiriesCount}
+        totalProductsCount={products.length}
         isOpen={sidebarOpen}
         onClose={() => setSidebarOpen(false)}
         onExitToSite={() => setActiveTab('home')}
+        onViewPublicSite={() => setActiveTab('home')}
       />
 
       {/* Main Content Area */}

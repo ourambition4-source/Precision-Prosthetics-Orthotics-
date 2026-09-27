@@ -52,7 +52,7 @@ export const PrivacyModal: React.FC<PrivacyModalProps> = ({ isOpen, onClose }) =
               Clinical Disclaimers & Patient Privacy
             </h3>
             <p id="privacy-modal-desc" className="text-xs text-slate-300">
-              Precision Prosthetics and Orthotics • Data Protection & Clinical Standards
+              PRECIZON Prosthetics and Orthotics • Data Protection & Clinical Standards
             </p>
           </div>
           <button
@@ -89,7 +89,7 @@ export const PrivacyModal: React.FC<PrivacyModalProps> = ({ isOpen, onClose }) =
               2. Patient Data Confidentiality
             </h4>
             <p className="text-xs text-slate-600 leading-relaxed">
-              Precision Prosthetics and Orthotics respects stringent medical confidentiality standards. Personal details shared via consultation forms, phone, or messaging are used strictly for clinical communication and care coordination.
+              PRECIZON Prosthetics and Orthotics respects stringent medical confidentiality standards. Personal details shared via consultation forms, phone, or messaging are used strictly for clinical communication and care coordination.
             </p>
             <p className="text-xs text-slate-600 leading-relaxed">
               We never sell or distribute patient information to commercial third parties.

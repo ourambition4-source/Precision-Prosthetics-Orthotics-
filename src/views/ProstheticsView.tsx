@@ -1,9 +1,10 @@
 import React from 'react';
 import { NavTab, FAQItem } from '../types';
 import { 
-  Calendar, 
   ArrowRight, 
-  ArrowUpRight
+  ArrowUpRight,
+  ShieldCheck,
+  CheckCircle2
 } from 'lucide-react';
 import { ConsultationCTA } from '../components/ConsultationCTA';
 import { FAQAccordion } from '../components/FAQAccordion';
@@ -27,7 +28,7 @@ export const ProstheticsView: React.FC<ProstheticsViewProps> = ({
     },
     {
       question: 'What is a diagnostic check socket and why is it important?',
-      answer: 'A diagnostic check socket is a transparent test socket made from clear thermoplastic. It allows our clinicians to visually examine the exact contact of your residual limb, identify pressure areas or air pockets, and make immediate adjustments before making the final carbon composite socket.',
+      answer: 'A diagnostic check socket is a transparent test socket made from clear thermoplastic. It allows our clinicians to visually examine the exact contact of your residual limb, identify pressure areas or air pockets, and make immediate adjustments before fabricating the final carbon composite socket.',
       category: 'prosthetics'
     },
     {
@@ -48,38 +49,40 @@ export const ProstheticsView: React.FC<ProstheticsViewProps> = ({
   ];
 
   return (
-    <div className="w-full bg-[#faf9f6]">
+    <div className="w-full bg-[#F6F5F1]">
       
       {/* 1. HERO */}
-      <section className="py-20 lg:py-28 bg-white border-b border-slate-200/70">
+      <section className="py-20 lg:py-28 bg-white border-b border-[#A8B2B5]/25">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl space-y-4">
-            <span className="text-xs font-bold uppercase tracking-widest text-slate-400 block">
+            <span className="text-xs font-bold uppercase tracking-widest text-[#287A78] block">
               Prosthetic Care
             </span>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-editorial font-medium text-[#081b2a] tracking-tight leading-tight">
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-editorial font-medium text-[#102A34] tracking-tight leading-tight">
               Prosthetic solutions <br />
-              <span className="italic text-[#315c73]">engineered around your movement.</span>
+              <span className="italic text-[#287A78]">engineered around your movement.</span>
             </h1>
-            <p className="text-base sm:text-lg lg:text-xl text-slate-600 leading-relaxed font-normal pt-2">
+            <p className="text-base sm:text-lg lg:text-xl text-[#5D6B70] leading-relaxed font-normal pt-2">
               Individualized upper and lower-limb prosthetic systems engineered for anatomical comfort, physiological balance, and everyday independence following limb loss.
             </p>
 
             <div className="pt-4 flex flex-wrap items-center gap-4">
               <button
                 onClick={onOpenConsultation}
-                className="inline-flex items-center justify-center px-7 py-3.5 rounded-lg text-xs font-bold uppercase tracking-wider text-white bg-[#081b2a] hover:bg-[#0b2235] transition-colors shadow-xs group"
+                id="prosthetics-hero-consult-btn"
+                className="inline-flex items-center justify-center px-7 py-3.5 rounded-lg text-xs font-bold uppercase tracking-wider text-[#F6F5F1] bg-[#102A34] hover:bg-[#15282F] transition-colors shadow-xs group"
               >
                 <span>Book Prosthetic Consultation</span>
-                <ArrowRight className="w-3.5 h-3.5 ml-2 arrow-shift text-slate-300" aria-hidden="true" />
+                <ArrowRight className="w-3.5 h-3.5 ml-2 transition-transform group-hover:translate-x-1 text-[#75AAA7]" aria-hidden="true" />
               </button>
               {onOpenKLevelGuide && (
                 <button
                   onClick={onOpenKLevelGuide}
-                  className="inline-flex items-center px-5 py-3.5 rounded-lg text-xs font-semibold tracking-wider text-slate-700 bg-transparent hover:bg-slate-100 border border-slate-300 transition-colors"
+                  id="prosthetics-hero-klevel-btn"
+                  className="inline-flex items-center px-5 py-3.5 rounded-lg text-xs font-semibold tracking-wider text-[#102A34] bg-transparent hover:bg-[#EDF2F1] border border-[#A8B2B5]/50 transition-colors"
                 >
                   <span>K-Level Mobility Matrix</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 ml-1.5 text-slate-500" />
+                  <ArrowUpRight className="w-3.5 h-3.5 ml-1.5 text-[#287A78]" />
                 </button>
               )}
             </div>
@@ -87,18 +90,18 @@ export const ProstheticsView: React.FC<ProstheticsViewProps> = ({
         </div>
       </section>
 
-      {/* 2. PROSTHETIC DISCIPLINES (Editorial Split Blocks) */}
-      <section className="py-24 lg:py-32 bg-[#faf9f6] border-b border-slate-200/70">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-24">
+      {/* 2. PROSTHETIC DISCIPLINES */}
+      <section className="py-20 lg:py-28 bg-[#F6F5F1] border-b border-[#A8B2B5]/25">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
           
-          <div className="max-w-3xl space-y-4">
-            <span className="text-xs font-bold uppercase tracking-widest text-slate-400">
+          <div className="max-w-3xl space-y-3">
+            <span className="text-xs font-bold uppercase tracking-widest text-[#287A78]">
               Limb Replacement
             </span>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-editorial font-medium text-[#081b2a] leading-tight">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-editorial font-medium text-[#102A34] leading-tight">
               Comprehensive clinical prosthetic systems
             </h2>
-            <p className="text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
+            <p className="text-sm sm:text-base text-[#5D6B70] leading-relaxed">
               Every system is customized based on residual limb geometry, range of motion, muscle strength, and personal mobility goals.
             </p>
           </div>
@@ -106,79 +109,79 @@ export const ProstheticsView: React.FC<ProstheticsViewProps> = ({
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
             
             {/* Lower Limb */}
-            <div className="space-y-6">
-              <div className="rounded-lg overflow-hidden border border-slate-200/80 aspect-[16/10] bg-slate-100 group">
+            <div className="bg-white p-6 sm:p-8 rounded-2xl border border-[#A8B2B5]/30 space-y-6 shadow-xs">
+              <div className="rounded-xl overflow-hidden aspect-[16/10] bg-[#EDF2F1]">
                 <img
                   src="https://images.unsplash.com/photo-1583912267670-6575ad472688?auto=format&fit=crop&w=1200&q=85"
                   alt="Lower limb prosthetic socket alignment and carbon foot dynamics"
-                  className="w-full h-full object-cover object-center img-editorial"
+                  className="w-full h-full object-cover object-center"
                   referrerPolicy="no-referrer"
                   loading="lazy"
                 />
               </div>
 
-              <div className="space-y-4">
-                <span className="text-xs font-bold uppercase tracking-widest text-[#315c73] block">
-                  Weight-Bearing & Mobility
+              <div className="space-y-3">
+                <span className="text-xs font-bold uppercase tracking-widest text-[#287A78] block">
+                  Weight-Bearing &amp; Mobility
                 </span>
-                <h3 className="text-2xl sm:text-3xl font-editorial font-medium text-[#081b2a]">
+                <h3 className="text-2xl sm:text-3xl font-editorial font-medium text-[#102A34]">
                   Lower-Limb Prosthetics
                 </h3>
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#5D6B70] leading-relaxed">
                   Engineered to restore stable balance, energy-efficient walking, and step-to-step confidence across diverse terrains.
                 </p>
 
-                <div className="divide-y divide-slate-200/80 pt-2 text-xs text-slate-600">
+                <div className="divide-y divide-[#A8B2B5]/20 pt-2 text-xs text-[#5D6B70]">
                   <div className="py-2.5">
-                    <span className="font-bold text-[#081b2a] block">Below-Knee (Transtibial)</span>
+                    <span className="font-bold text-[#102A34] block">Below-Knee (Transtibial)</span>
                     Total surface bearing (TSB) sockets, silicone pin-lock or suction suspension, and energy-return carbon fiber feet.
                   </div>
                   <div className="py-2.5">
-                    <span className="font-bold text-[#081b2a] block">Above-Knee (Transfemoral)</span>
+                    <span className="font-bold text-[#102A34] block">Above-Knee (Transfemoral)</span>
                     Ischial containment and sub-ischial geometries paired with mechanical polycentric, hydraulic single-axis, or microprocessor knee units.
                   </div>
                   <div className="py-2.5">
-                    <span className="font-bold text-[#081b2a] block">Disarticulation & Partial Foot</span>
-                    Knee/hip disarticulation low-profile linkages, Chopart and Syme's carbon footplates with anatomical silicone contours.
+                    <span className="font-bold text-[#102A34] block">Disarticulation &amp; Partial Foot</span>
+                    Knee/hip disarticulation low-profile linkages, Chopart and Syme&apos;s carbon footplates with anatomical silicone contours.
                   </div>
                 </div>
               </div>
             </div>
 
             {/* Upper Limb */}
-            <div className="space-y-6">
-              <div className="rounded-lg overflow-hidden border border-slate-200/80 aspect-[16/10] bg-slate-100 group">
+            <div className="bg-white p-6 sm:p-8 rounded-2xl border border-[#A8B2B5]/30 space-y-6 shadow-xs">
+              <div className="rounded-xl overflow-hidden aspect-[16/10] bg-[#EDF2F1]">
                 <img
                   src="https://images.unsplash.com/photo-1581093458791-9f3c3900df4b?auto=format&fit=crop&w=1200&q=85"
                   alt="Upper limb prosthetic technology and precision bionic grip"
-                  className="w-full h-full object-cover object-center img-editorial"
+                  className="w-full h-full object-cover object-center"
                   referrerPolicy="no-referrer"
                   loading="lazy"
                 />
               </div>
 
-              <div className="space-y-4">
-                <span className="text-xs font-bold uppercase tracking-widest text-[#315c73] block">
-                  Function & Daily Grasp
+              <div className="space-y-3">
+                <span className="text-xs font-bold uppercase tracking-widest text-[#287A78] block">
+                  Function &amp; Daily Grasp
                 </span>
-                <h3 className="text-2xl sm:text-3xl font-editorial font-medium text-[#081b2a]">
+                <h3 className="text-2xl sm:text-3xl font-editorial font-medium text-[#102A34]">
                   Upper-Limb Prosthetics
                 </h3>
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#5D6B70] leading-relaxed">
                   Restoring essential grasping capability, bimanual coordination, reach, and natural aesthetic appearance.
                 </p>
 
-                <div className="divide-y divide-slate-200/80 pt-2 text-xs text-slate-600">
+                <div className="divide-y divide-[#A8B2B5]/20 pt-2 text-xs text-[#5D6B70]">
                   <div className="py-2.5">
-                    <span className="font-bold text-[#081b2a] block">Below-Elbow (Transradial)</span>
+                    <span className="font-bold text-[#102A34] block">Below-Elbow (Transradial)</span>
                     Custom forearm sockets with body-powered harness cable control or dual-site myoelectric EMG sensors.
                   </div>
                   <div className="py-2.5">
-                    <span className="font-bold text-[#081b2a] block">Above-Elbow (Transhumeral)</span>
+                    <span className="font-bold text-[#102A34] block">Above-Elbow (Transhumeral)</span>
                     Mechanical or electric elbow mechanisms combined with multi-articulating terminal hands.
                   </div>
                   <div className="py-2.5">
-                    <span className="font-bold text-[#081b2a] block">Cosmetic & Silicone Restorations</span>
+                    <span className="font-bold text-[#102A34] block">Cosmetic &amp; Silicone Restorations</span>
                     High-definition medical-grade silicone restorations for fingers, hands, and partial limb aesthetic match.
                   </div>
                 </div>
@@ -190,43 +193,43 @@ export const ProstheticsView: React.FC<ProstheticsViewProps> = ({
       </section>
 
       {/* 3. CHECK SOCKET METHODOLOGY */}
-      <section className="py-24 lg:py-32 bg-white border-b border-slate-200/70">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+      <section className="py-20 lg:py-28 bg-white border-b border-[#A8B2B5]/25">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           
-          <div className="max-w-3xl space-y-4">
-            <span className="text-xs font-bold uppercase tracking-widest text-slate-400">
+          <div className="max-w-3xl space-y-3">
+            <span className="text-xs font-bold uppercase tracking-widest text-[#287A78]">
               Socket Science
             </span>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-editorial font-medium text-[#081b2a] leading-tight">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-editorial font-medium text-[#102A34] leading-tight">
               The diagnostic check socket standard
             </h2>
-            <p className="text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
+            <p className="text-sm sm:text-base text-[#5D6B70] leading-relaxed">
               Why we never rush into final composite lamination without direct visual confirmation of fit and pressure distribution.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             
-            <div className="space-y-3 border-t border-slate-200/80 pt-6">
-              <span className="text-2xl font-editorial font-light text-slate-400 block">01</span>
-              <h3 className="text-lg font-bold text-[#081b2a]">Visual Pressure Inspection</h3>
-              <p className="text-xs text-slate-600 leading-relaxed">
+            <div className="bg-[#F6F5F1] p-6 rounded-2xl border border-[#A8B2B5]/30 space-y-3">
+              <span className="text-2xl font-editorial font-light text-[#287A78] block">01</span>
+              <h3 className="text-base font-bold text-[#102A34]">Visual Pressure Inspection</h3>
+              <p className="text-xs text-[#5D6B70] leading-relaxed">
                 The clear diagnostic socket allows our clinicians to visually inspect skin contact, verify total surface contact, and confirm relief over sensitive bony landmarks.
               </p>
             </div>
 
-            <div className="space-y-3 border-t border-slate-200/80 pt-6">
-              <span className="text-2xl font-editorial font-light text-slate-400 block">02</span>
-              <h3 className="text-lg font-bold text-[#081b2a]">Dynamic Bench Alignment</h3>
-              <p className="text-xs text-slate-600 leading-relaxed">
+            <div className="bg-[#F6F5F1] p-6 rounded-2xl border border-[#A8B2B5]/30 space-y-3">
+              <span className="text-2xl font-editorial font-light text-[#287A78] block">02</span>
+              <h3 className="text-base font-bold text-[#102A34]">Dynamic Bench Alignment</h3>
+              <p className="text-xs text-[#5D6B70] leading-relaxed">
                 The patient walks in the diagnostic socket on parallel bars. Our prosthetists adjust bench tilt, height, and rotation angles in real time to correct gait deviations.
               </p>
             </div>
 
-            <div className="space-y-3 border-t border-slate-200/80 pt-6">
-              <span className="text-2xl font-editorial font-light text-slate-400 block">03</span>
-              <h3 className="text-lg font-bold text-[#081b2a]">Final Carbon Lamination</h3>
-              <p className="text-xs text-slate-600 leading-relaxed">
+            <div className="bg-[#F6F5F1] p-6 rounded-2xl border border-[#A8B2B5]/30 space-y-3">
+              <span className="text-2xl font-editorial font-light text-[#287A78] block">03</span>
+              <h3 className="text-base font-bold text-[#102A34]">Definitive Carbon Lamination</h3>
+              <p className="text-xs text-[#5D6B70] leading-relaxed">
                 Only after the patient and clinician agree on comfort and stability is the definitive lightweight carbon fiber composite socket laminated and assembled.
               </p>
             </div>
@@ -236,22 +239,22 @@ export const ProstheticsView: React.FC<ProstheticsViewProps> = ({
       </section>
 
       {/* 4. FAQS */}
-      <section className="py-24 lg:py-32 bg-[#faf9f6] border-b border-slate-200/70">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <section className="py-20 lg:py-28 bg-[#F6F5F1] border-b border-[#A8B2B5]/25">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           
           <div className="space-y-3">
-            <span className="text-xs font-bold uppercase tracking-widest text-slate-400">
-              Questions & Answers
+            <span className="text-xs font-bold uppercase tracking-widest text-[#287A78]">
+              Questions &amp; Answers
             </span>
-            <h2 className="text-3xl sm:text-4xl font-editorial font-medium text-[#081b2a]">
+            <h2 className="text-3xl sm:text-4xl font-editorial font-medium text-[#102A34]">
               Prosthetic clinical guidance
             </h2>
-            <p className="text-xs sm:text-sm text-slate-600">
+            <p className="text-xs sm:text-sm text-[#5D6B70]">
               Clear clinical answers about prosthetic limb fitting, adjustment timelines, and daily care.
             </p>
           </div>
 
-          <div className="bg-white p-6 sm:p-10 rounded-lg border border-slate-200/80">
+          <div className="bg-white p-6 sm:p-10 rounded-2xl border border-[#A8B2B5]/30 shadow-xs">
             <FAQAccordion items={prostheticFAQs} />
           </div>
 

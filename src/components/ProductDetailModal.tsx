@@ -21,6 +21,7 @@ interface ProductDetailModalProps {
   onClose: () => void;
   onSelectProduct?: (product: Product) => void;
   onOpenConsultation: (productName?: string) => void;
+  onTryOnProduct?: (product: Product) => void;
 }
 
 export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
@@ -28,7 +29,8 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
   isOpen,
   onClose,
   onSelectProduct,
-  onOpenConsultation
+  onOpenConsultation,
+  onTryOnProduct
 }) => {
   const [activeImage, setActiveImage] = useState<string>('');
 
@@ -178,6 +180,20 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
 
               {/* Action Buttons */}
               <div className="pt-3 flex flex-col sm:flex-row items-center gap-3">
+                {onTryOnProduct && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onClose();
+                      onTryOnProduct(product);
+                    }}
+                    className="w-full sm:w-auto px-5 py-3 bg-[#75AAA7] hover:bg-[#5E9592] text-[#102A34] rounded-xl text-xs font-bold shadow-md transition-all inline-flex items-center justify-center space-x-2"
+                  >
+                    <Sparkles className="w-4 h-4 text-[#102A34]" />
+                    <span>Wear on My Limb (AI Try-On)</span>
+                  </button>
+                )}
+
                 <button
                   type="button"
                   onClick={() => {

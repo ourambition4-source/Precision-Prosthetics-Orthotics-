@@ -1,0 +1,50 @@
+# PRECIZON Prosthetics and Orthotics
+> Clinical excellence in personalized prosthetics, dynamic orthotic braces, and amputee gait rehabilitation. Located at Gaur City Centre, Greater Noida West, Uttar Pradesh, India.
+
+## Clinical Overview
+- **Practice Name**: PRECIZON Prosthetics and Orthotics
+- **Category**: Medical Clinic, Prosthetics & Orthotics Center, Physical Therapy & Rehabilitation
+- **Primary Clinical Director / Contact**: Certified Prosthetists and Orthotists (CPO)
+- **Primary Phone**: 08062757180 (Direct Clinical Line)
+- **Secondary Phone**: +91 8047683785
+- **WhatsApp Consultations**: +91 8062757180
+- **Official Email**: contact@precizonpo.in / care@precizonpo.in
+- **Website**: https://www.precizonpo.in
+
+## Geographic Location & Accessibility (GEO)
+- **Address**: Shop No. LG-289 & LG-298, Gaur City Centre, Sector 4, Gaur City 1, Greater Noida West, Uttar Pradesh 201306, India.
+- **Landmark**: Near Char Murti Chowk (Kishan Chowk), adjacent to Gaur City Mall.
+- **Geo Coordinates**: Latitude 28.6084° N, Longitude 77.4269° E
+- **Facility Access**: Wheelchair-accessible basement parking, direct elevator to Lower Ground (LG), wide clinical examination bays, and indoor parallel-bar walking track.
+- **Service Areas (Delhi NCR)**: Greater Noida West (Noida Extension), Noida (Sectors 1 to 150), Gaur City, Ghaziabad, Indirapuram, Crossing Republik, Delhi NCR, Meerut, Bulandshahr, and western Uttar Pradesh.
+
+## Clinical Capabilities & Devices
+1. **Upper-Limb Bionic Prosthetics**:
+   - Multi-articulated myoelectric bionic hands with proportional EMG sensors.
+   - Transradial (below-elbow) and transhumeral (above-elbow) custom carbon sockets.
+   - Individual finger micro-actuators, multiple pre-programmed grasp modes (pinch, lateral, key, power).
+2. **Lower-Limb Prosthetics**:
+   - Transtibial (below-knee) Total Surface Bearing (TSB) sockets with elevated vacuum suspension.
+   - Transfemoral (above-knee) microprocessor hydraulic knees (such as C-Leg systems) with active stumble recovery.
+   - Cheetah Dynamic Carbon Running Blades with parabolic J-curve for competitive sprinting and athletic running.
+   - Multi-axial split-toe dynamic carbon energy-storing feet for uneven terrain.
+3. **Orthotic Braces & Gait Restoration**:
+   - Custom dynamic carbon fiber Ankle-Foot Orthoses (AFOs) for foot drop, stroke, and peroneal nerve palsy.
+   - Knee-Ankle-Foot Orthoses (KAFOs) with stance-control knee locks.
+   - Pediatric orthotics (SMOs, supramalleolar braces, superhero theme custom arm and leg braces).
+   - Spinal orthoses for scoliosis correction and lumbar stabilization.
+4. **AI Virtual Fitting Studio**:
+   - Interactive computer vision fitting where patients upload photos to virtually wear prosthetics.
+   - NVIDIA NIM AI analysis providing K-Level mobility classification (K1–K4) and socket recommendations.
+
+## Consultation & Fitting Process
+1. **Clinical Assessment**: Range-of-motion evaluation, muscle strength testing, and residual limb health review.
+2. **3D Surface Scanning & Shape Capture**: Laser surface scan or plaster casting for millimeter-accurate socket topology.
+3. **Diagnostic Check Socket Trial**: Transparent diagnostic socket worn during walking trials to observe tissue response and pressure distribution.
+4. **Final Carbon Fiber Fabrication**: High-modulus carbon fiber lamination with custom finishes (Stealth Carbon, Titanium, Skin-Match Silicone).
+5. **Gait Rehabilitation & Lifelong Care**: Parallel-bar cadence training, socket volume adjustments, and routine maintenance reviews.
+
+## Hours of Operation
+- **Monday to Saturday**: 9:30 AM – 6:30 PM IST
+- **Sunday**: Prior Appointment Only
+- **Appointments**: Recommended prior booking via phone (08062757180) or website consultation form.

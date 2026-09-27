@@ -10,6 +10,10 @@ import { PublicTestimonialModal } from './components/PublicTestimonialModal';
 import { MobileQuickBar } from './components/MobileQuickBar';
 import { LeadPopup } from './components/LeadPopup';
 import { WhatsAppButton } from './components/WhatsAppButton';
+import { FloatingVisualizerButton } from './components/FloatingVisualizerButton';
+import { ScreenReaderAnnouncer } from './components/ScreenReaderAnnouncer';
+import { AriaValidatorDrawer } from './components/AriaValidatorDrawer';
+import { LogoUploadModal } from './components/LogoUploadModal';
 import { AdminToastProvider } from './components/admin/AdminToast';
 
 import { HomeView } from './views/HomeView';
@@ -22,19 +26,28 @@ import { PatientStoriesView } from './views/PatientStoriesView';
 import { ProductsView } from './views/ProductsView';
 import { ResourcesView } from './views/ResourcesView';
 import { ContactView } from './views/ContactView';
+import { VisualizerView } from './views/VisualizerView';
 import { AdminDashboardView } from './views/AdminDashboardView';
 import { AdminLoginView } from './views/admin/AdminLoginView';
+import { useSEO } from './hooks/useSEO';
 
 import { adminAuthStore } from './services/adminAuthStore';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<NavTab>('home');
+
+  // Dynamically manage SEO, GEO, AEO, canonical tags, and screen reader announcements
+  useSEO(activeTab);
+
   const [currentUser, setCurrentUser] = useState<AdminUser | null>(adminAuthStore.getCurrentUser());
   const [isConsultationOpen, setIsConsultationOpen] = useState(false);
+  const [consultationInitialMessage, setConsultationInitialMessage] = useState<string>('');
   const [isPrivacyOpen, setIsPrivacyOpen] = useState(false);
   const [isKLevelOpen, setIsKLevelOpen] = useState(false);
   const [isPreVisitOpen, setIsPreVisitOpen] = useState(false);
   const [isShareReviewOpen, setIsShareReviewOpen] = useState(false);
+  const [isAriaValidatorOpen, setIsAriaValidatorOpen] = useState(false);
+  const [isLogoUploadOpen, setIsLogoUploadOpen] = useState(false);
 
   // Sync route with URL hash / pathname on load & hashchange
   useEffect(() => {
@@ -44,7 +57,7 @@ export default function App() {
 
       if (hash === 'admin' || path === 'admin' || hash.startsWith('admin/')) {
         setActiveTab('admin');
-      } else if (hash && ['home', 'about', 'prosthetics', 'orthotics', 'rehabilitation', 'journey', 'products', 'testimonials', 'resources', 'contact'].includes(hash)) {
+      } else if (hash && ['home', 'about', 'prosthetics', 'orthotics', 'rehabilitation', 'journey', 'products', 'testimonials', 'resources', 'contact', 'visualizer'].includes(hash)) {
         setActiveTab(hash as NavTab);
       }
     };
@@ -54,23 +67,12 @@ export default function App() {
     return () => window.removeEventListener('hashchange', handleHashOrPath);
   }, []);
 
-  // Update document title
+  // Global event listener for opening brand logo uploader
   useEffect(() => {
-    const titles: Record<NavTab, string> = {
-      home: 'Precision Prosthetics & Orthotics | Restoring Mobility & Independence',
-      about: 'About Us | Precision Prosthetics and Orthotics',
-      prosthetics: 'Prosthetics Rehabilitation | Precision Prosthetics and Orthotics',
-      orthotics: 'Orthotic Solutions & Biomechanics | Precision Prosthetics and Orthotics',
-      rehabilitation: 'Rehabilitation & Gait Training | Precision Prosthetics and Orthotics',
-      journey: '7-Step Patient Journey | Precision Prosthetics and Orthotics',
-      products: 'Clinical Products & Devices | Precision Prosthetics and Orthotics',
-      testimonials: 'Patient Success Stories | Precision Prosthetics and Orthotics',
-      resources: 'Patient Resources & FAQ | Precision Prosthetics and Orthotics',
-      contact: 'Contact & Book Consultation | Precision Prosthetics and Orthotics',
-      admin: 'Admin CMS Management Portal | Precision Prosthetics and Orthotics'
-    };
-    document.title = titles[activeTab] || 'Precision Prosthetics and Orthotics';
-  }, [activeTab]);
+    const handleOpenUpload = () => setIsLogoUploadOpen(true);
+    window.addEventListener('ppo_open_logo_upload', handleOpenUpload);
+    return () => window.removeEventListener('ppo_open_logo_upload', handleOpenUpload);
+  }, []);
 
   // Auth session listener
   useEffect(() => {
@@ -190,6 +192,15 @@ export default function App() {
             onOpenPrivacy={() => setIsPrivacyOpen(true)}
           />
         );
+      case 'visualizer':
+        return (
+          <VisualizerView
+            onOpenConsultation={(notes) => {
+              if (notes) setConsultationInitialMessage(notes);
+              setIsConsultationOpen(true);
+            }}
+          />
+        );
       default:
         return (
           <HomeView
@@ -204,12 +215,14 @@ export default function App() {
 
   return (
     <AdminToastProvider>
-      <div className="min-h-screen flex flex-col bg-[#faf9f6] text-slate-900 font-sans selection:bg-sky-100 selection:text-sky-900 pb-16 md:pb-0">
+      <div className="min-h-screen flex flex-col bg-[#F6F5F1] text-[#15282F] font-sans selection:bg-[#75AAA7]/25 selection:text-[#102A34] pb-16 md:pb-0">
         {/* Primary Sticky Clinical Navigation */}
         <Navbar
           activeTab={activeTab}
           setActiveTab={setActiveTab}
           onOpenConsultation={() => setIsConsultationOpen(true)}
+          onOpenAriaValidator={() => setIsAriaValidatorOpen(true)}
+          onOpenLogoUpload={() => setIsLogoUploadOpen(true)}
         />
 
         {/* Main Viewport Content */}
@@ -222,14 +235,28 @@ export default function App() {
           setActiveTab={setActiveTab}
           onOpenConsultation={() => setIsConsultationOpen(true)}
           onOpenPrivacy={() => setIsPrivacyOpen(true)}
+          onOpenLogoUpload={() => setIsLogoUploadOpen(true)}
         />
 
         {/* Floating WhatsApp Action Button */}
         <WhatsAppButton />
 
+        {/* Persistent Floating AI Try-On Action Button */}
+        <FloatingVisualizerButton
+          isVisible={activeTab !== 'visualizer' && activeTab !== 'admin'}
+          onClick={() => {
+            setActiveTab('visualizer');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }}
+        />
+
         {/* Mobile Floating Quick Action Bar */}
         <MobileQuickBar
           onOpenConsultation={() => setIsConsultationOpen(true)}
+          onOpenVisualizer={() => {
+            setActiveTab('visualizer');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }}
         />
 
         {/* Lead Capture Popup (Appears once after brief session delay) */}
@@ -240,7 +267,11 @@ export default function App() {
         {/* Interactive Clinical Modals */}
         <ConsultationModal
           isOpen={isConsultationOpen}
-          onClose={() => setIsConsultationOpen(false)}
+          onClose={() => {
+            setIsConsultationOpen(false);
+            setConsultationInitialMessage('');
+          }}
+          initialMessage={consultationInitialMessage}
         />
 
         <PrivacyModal
@@ -270,6 +301,21 @@ export default function App() {
         <PublicTestimonialModal
           isOpen={isShareReviewOpen}
           onClose={() => setIsShareReviewOpen(false)}
+        />
+
+        {/* Live Clinical Screen Reader Announcer */}
+        <ScreenReaderAnnouncer />
+
+        {/* Screen Reader ARIA & WCAG Validator Drawer */}
+        <AriaValidatorDrawer
+          isOpen={isAriaValidatorOpen}
+          onClose={() => setIsAriaValidatorOpen(false)}
+        />
+
+        {/* Brand Logo Upload & Customizer Modal */}
+        <LogoUploadModal
+          isOpen={isLogoUploadOpen}
+          onClose={() => setIsLogoUploadOpen(false)}
         />
       </div>
     </AdminToastProvider>

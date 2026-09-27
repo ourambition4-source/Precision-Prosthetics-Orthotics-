@@ -95,81 +95,90 @@ export const PatientJourneyView: React.FC<PatientJourneyViewProps> = ({
   ];
 
   return (
-    <div className="w-full bg-[#faf9f6]">
+    <div className="w-full bg-[#F6F5F1]">
       
       {/* 1. HERO */}
-      <section className="py-20 lg:py-28 bg-white border-b border-slate-200/70">
+      <section className="py-20 lg:py-28 bg-white border-b border-[#A8B2B5]/25">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl space-y-4">
-            <span className="text-xs font-bold uppercase tracking-widest text-slate-400 block">
-              Clinical Process & Pathway
+            <span className="text-xs font-bold uppercase tracking-widest text-[#287A78] block">
+              Clinical Process &amp; Pathway
             </span>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-editorial font-medium text-[#081b2a] tracking-tight leading-tight">
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-editorial font-medium text-[#102A34] tracking-tight leading-tight">
               The patient journey. <br />
-              <span className="italic text-[#315c73]">Step by measured step.</span>
+              <span className="italic text-[#287A78]">Step by measured step.</span>
             </h1>
-            <p className="text-base sm:text-lg lg:text-xl text-slate-600 leading-relaxed font-normal pt-2">
+            <p className="text-base sm:text-lg lg:text-xl text-[#5D6B70] leading-relaxed font-normal pt-2">
               A structured 7-stage rehabilitation pathway designed to make every step transparent, supportive, and grounded in clinical precision.
             </p>
 
-            {onOpenPreVisitGuide && (
-              <div className="pt-4">
+            <div className="pt-4 flex flex-wrap items-center gap-4">
+              <button
+                onClick={onOpenConsultation}
+                id="journey-hero-consult-btn"
+                className="inline-flex items-center justify-center px-7 py-3.5 rounded-lg text-xs font-bold uppercase tracking-wider text-[#F6F5F1] bg-[#102A34] hover:bg-[#15282F] transition-colors shadow-xs group"
+              >
+                <span>Book Initial Assessment</span>
+                <ArrowRight className="w-3.5 h-3.5 ml-2 transition-transform group-hover:translate-x-1 text-[#75AAA7]" aria-hidden="true" />
+              </button>
+
+              {onOpenPreVisitGuide && (
                 <button
                   onClick={onOpenPreVisitGuide}
-                  className="inline-flex items-center px-5 py-3 rounded-lg text-xs font-semibold tracking-wider text-slate-700 bg-transparent hover:bg-slate-100 border border-slate-300 transition-colors"
+                  className="inline-flex items-center px-5 py-3.5 rounded-lg text-xs font-bold uppercase tracking-wider text-[#102A34] bg-[#EDF2F1] hover:bg-[#A8B2B5]/30 border border-[#A8B2B5]/30 transition-colors"
                 >
-                  <FileText className="w-3.5 h-3.5 mr-2 text-[#315c73]" />
+                  <FileText className="w-3.5 h-3.5 mr-2 text-[#287A78]" />
                   <span>Pre-Visit Preparation Checklist</span>
                 </button>
-              </div>
-            )}
+              )}
+            </div>
           </div>
         </div>
       </section>
 
       {/* 2. 7-STAGE PROGRESSION */}
-      <section className="py-24 lg:py-32 bg-[#faf9f6] border-b border-slate-200/70">
+      <section className="py-20 lg:py-28 bg-[#F6F5F1] border-b border-[#A8B2B5]/25">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           
-          <div className="divide-y divide-slate-200/80">
+          <div className="divide-y divide-[#A8B2B5]/30">
             {steps.map((step, idx) => (
               <div
                 key={idx}
                 className="py-10 space-y-6 first:pt-0 last:pb-0"
               >
                 <div className="flex items-baseline space-x-4">
-                  <span className="text-3xl sm:text-4xl font-editorial font-light text-slate-400">
+                  <span className="text-3xl sm:text-4xl font-editorial font-light text-[#287A78]">
                     {step.num}
                   </span>
-                  <h2 className="text-2xl sm:text-3xl font-editorial font-medium text-[#081b2a]">
+                  <h2 className="text-2xl sm:text-3xl font-editorial font-medium text-[#102A34]">
                     {step.title}
                   </h2>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs sm:text-sm">
-                  <div className="space-y-1.5">
-                    <span className="text-xs font-bold uppercase tracking-widest text-[#081b2a] block">
+                  <div className="space-y-1.5 bg-white p-5 rounded-xl border border-[#A8B2B5]/20 shadow-xs">
+                    <span className="text-xs font-bold uppercase tracking-widest text-[#102A34] block">
                       What Happens
                     </span>
-                    <p className="text-slate-600 leading-relaxed">
+                    <p className="text-[#5D6B70] leading-relaxed">
                       {step.whatHappens}
                     </p>
                   </div>
 
-                  <div className="space-y-1.5">
-                    <span className="text-xs font-bold uppercase tracking-widest text-[#081b2a] block">
+                  <div className="space-y-1.5 bg-white p-5 rounded-xl border border-[#A8B2B5]/20 shadow-xs">
+                    <span className="text-xs font-bold uppercase tracking-widest text-[#102A34] block">
                       What to Expect
                     </span>
-                    <p className="text-slate-600 leading-relaxed">
+                    <p className="text-[#5D6B70] leading-relaxed">
                       {step.whatToExpect}
                     </p>
                   </div>
 
-                  <div className="space-y-1.5">
-                    <span className="text-xs font-bold uppercase tracking-widest text-[#081b2a] block">
+                  <div className="space-y-1.5 bg-white p-5 rounded-xl border border-[#A8B2B5]/20 shadow-xs">
+                    <span className="text-xs font-bold uppercase tracking-widest text-[#287A78] block">
                       Why It Matters
                     </span>
-                    <p className="text-slate-600 leading-relaxed">
+                    <p className="text-[#5D6B70] leading-relaxed">
                       {step.whyItMatters}
                     </p>
                   </div>
@@ -182,22 +191,22 @@ export const PatientJourneyView: React.FC<PatientJourneyViewProps> = ({
       </section>
 
       {/* 3. PATIENT JOURNEY FAQ */}
-      <section className="py-24 lg:py-32 bg-white border-b border-slate-200/70">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <section className="py-20 lg:py-28 bg-white border-b border-[#A8B2B5]/25">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           
           <div className="space-y-3">
-            <span className="text-xs font-bold uppercase tracking-widest text-slate-400">
+            <span className="text-xs font-bold uppercase tracking-widest text-[#287A78]">
               Appointment Guidance
             </span>
-            <h2 className="text-3xl sm:text-4xl font-editorial font-medium text-[#081b2a]">
+            <h2 className="text-3xl sm:text-4xl font-editorial font-medium text-[#102A34]">
               Frequently asked questions
             </h2>
-            <p className="text-xs sm:text-sm text-slate-600">
+            <p className="text-xs sm:text-sm text-[#5D6B70]">
               What to expect regarding appointment frequency, caregiver involvement, and fitting timelines.
             </p>
           </div>
 
-          <div className="bg-[#faf9f6] p-6 sm:p-10 rounded-lg border border-slate-200/80">
+          <div className="bg-[#F6F5F1] p-6 sm:p-10 rounded-2xl border border-[#A8B2B5]/30 shadow-xs">
             <FAQAccordion items={journeyFAQs} />
           </div>
 

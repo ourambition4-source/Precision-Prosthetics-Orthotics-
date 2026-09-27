@@ -2,33 +2,34 @@
 
 @layer base {
   :root {
-    --color-midnight: #081b2a;
-    --color-deep-navy: #0b2235;
-    --color-steel-blue: #315c73;
-    --color-soft-steel: #44798c;
-    --color-warm-ivory: #faf9f6;
-    --color-soft-stone: #eef2f3;
-    --color-deep-charcoal: #182126;
-    --color-border-subtle: #e2e8f0;
+    --color-primary-navy: #102A34;
+    --color-rehab-teal: #287A78;
+    --color-soft-teal: #75AAA7;
+    --color-titanium: #A8B2B5;
+    --color-warm-bone: #F6F5F1;
+    --color-clinical-mist: #EDF2F1;
+    --color-text-primary: #15282F;
+    --color-text-secondary: #5D6B70;
+    --color-pure-white: #FFFFFF;
   }
 
   html {
     font-family: 'Inter', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    color: #182126;
-    background-color: #faf9f6;
+    color: #15282F;
+    background-color: #F6F5F1;
     scroll-behavior: smooth;
   }
 
   body {
-    background-color: #faf9f6;
-    color: #182126;
+    background-color: #F6F5F1;
+    color: #15282F;
     line-height: 1.65;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    color: #081b2a;
+    color: #102A34;
     letter-spacing: -0.02em;
   }
 
@@ -39,7 +40,7 @@
 
 /* Accessible focus ring */
 :focus-visible {
-  outline: 2px solid #315c73;
+  outline: 2px solid #287A78;
   outline-offset: 2px;
 }
 
@@ -76,6 +77,59 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* Clinical Accessibility Target Highlight */
+.accessibility-target-highlight {
+  outline: 4px solid #10B981 !important;
+  outline-offset: 4px !important;
+  box-shadow: 0 0 0 8px rgba(16, 185, 129, 0.35), 0 0 25px rgba(16, 185, 129, 0.5) !important;
+  animation: aria-pulse 1.8s infinite ease-in-out !important;
+  position: relative !important;
+  z-index: 50 !important;
+}
+
+@keyframes aria-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 6px rgba(16, 185, 129, 0.4), 0 0 15px rgba(16, 185, 129, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(16, 185, 129, 0.15), 0 0 30px rgba(16, 185, 129, 0.6);
+  }
+}
+
+/* WCAG Non-Compliant Contrast Highlight */
+.contrast-fail-highlight {
+  outline: 3px dashed #EF4444 !important;
+  outline-offset: 3px !important;
+  background-color: rgba(239, 68, 68, 0.14) !important;
+  border-radius: 4px !important;
+  position: relative !important;
+  transition: all 0.2s ease-in-out;
+}
+
+.contrast-fail-highlight:hover {
+  outline: 3px solid #DC2626 !important;
+  box-shadow: 0 0 0 6px rgba(220, 38, 38, 0.3) !important;
+}
+
+/* Single Contrast Node Focus Inspection */
+.contrast-inspect-focus {
+  outline: 4px solid #F59E0B !important;
+  outline-offset: 4px !important;
+  box-shadow: 0 0 0 8px rgba(245, 158, 11, 0.4), 0 0 25px rgba(245, 158, 11, 0.6) !important;
+  animation: contrast-pulse 1.8s infinite ease-in-out !important;
+  position: relative !important;
+  z-index: 50 !important;
+}
+
+@keyframes contrast-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 6px rgba(245, 158, 11, 0.45), 0 0 15px rgba(245, 158, 11, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(245, 158, 11, 0.2), 0 0 30px rgba(245, 158, 11, 0.7);
   }
 }
 

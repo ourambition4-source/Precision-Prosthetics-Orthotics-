@@ -5,9 +5,11 @@ import { AdminTab } from './AdminSidebar';
 
 interface AdminHeaderProps {
   currentTab: AdminTab;
-  currentUser: AdminUser;
-  onOpenMobileMenu: () => void;
-  onViewPublicSite: () => void;
+  currentUser?: AdminUser | null;
+  onOpenMobileMenu?: () => void;
+  onOpenMobileSidebar?: () => void;
+  onViewPublicSite?: () => void;
+  onLogout?: () => void;
 }
 
 const TAB_TITLES: Record<AdminTab, { title: string; subtitle: string }> = {
@@ -49,15 +51,18 @@ export const AdminHeader: React.FC<AdminHeaderProps> = ({
   currentTab,
   currentUser,
   onOpenMobileMenu,
-  onViewPublicSite
+  onOpenMobileSidebar,
+  onViewPublicSite,
+  onLogout
 }) => {
   const currentMeta = TAB_TITLES[currentTab] || { title: 'Admin CMS', subtitle: '' };
+  const handleOpenMenu = onOpenMobileSidebar || onOpenMobileMenu || (() => {});
 
   return (
     <header className="sticky top-0 z-30 bg-white border-b border-slate-200 px-4 sm:px-6 py-3.5 flex items-center justify-between shadow-xs">
       <div className="flex items-center space-x-3">
         <button
-          onClick={onOpenMobileMenu}
+          onClick={handleOpenMenu}
           className="p-2 -ml-1 text-slate-600 hover:text-slate-900 rounded-lg lg:hidden hover:bg-slate-100"
           aria-label="Open Navigation Menu"
         >

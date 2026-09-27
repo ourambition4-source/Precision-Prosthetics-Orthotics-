@@ -9,6 +9,7 @@ export type NavTab =
   | 'testimonials'
   | 'resources' 
   | 'contact'
+  | 'visualizer'
   | 'admin';
 
 export type AdminSubRoute = 
