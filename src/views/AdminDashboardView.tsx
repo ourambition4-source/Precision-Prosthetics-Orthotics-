@@ -92,6 +92,7 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
   const [isConsultationModalOpen, setIsConsultationModalOpen] = useState(false);
 
   const [isMediaUploadOpen, setIsMediaUploadOpen] = useState(false);
+  const [editingMedia, setEditingMedia] = useState<MediaItem | null>(null);
 
   // Deletion modal state
   const [deleteModalConfig, setDeleteModalConfig] = useState<{
@@ -399,7 +400,14 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
           {currentTab === 'media' && (
             <AdminMediaView
               media={media}
-              onUploadMedia={() => setIsMediaUploadOpen(true)}
+              onUploadMedia={() => {
+                setEditingMedia(null);
+                setIsMediaUploadOpen(true);
+              }}
+              onEditMedia={(item) => {
+                setEditingMedia(item);
+                setIsMediaUploadOpen(true);
+              }}
               onDeleteMedia={handleDeleteMedia}
             />
           )}
@@ -492,10 +500,21 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
       {isMediaUploadOpen && (
         <MediaUploadModal
           isOpen={isMediaUploadOpen}
-          onClose={() => setIsMediaUploadOpen(false)}
-          onMediaUploaded={() => {
+          item={editingMedia}
+          onClose={() => {
             setIsMediaUploadOpen(false);
-            showToast('Asset Uploaded', 'New image asset saved to media library.', 'success');
+            setEditingMedia(null);
+          }}
+          onSave={(data) => {
+            if (editingMedia) {
+              mediaStore.update(editingMedia.id, data);
+              showToast('Asset Updated', 'Media metadata and image URL updated.', 'success');
+            } else {
+              mediaStore.add(data);
+              showToast('Asset Uploaded', 'New image asset saved to media library.', 'success');
+            }
+            setIsMediaUploadOpen(false);
+            setEditingMedia(null);
           }}
         />
       )}

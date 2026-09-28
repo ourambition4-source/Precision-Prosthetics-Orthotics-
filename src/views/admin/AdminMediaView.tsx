@@ -16,6 +16,7 @@ import { useAdminToast } from '../../components/admin/AdminToast';
 interface AdminMediaViewProps {
   media: MediaItem[];
   onUploadMedia: () => void;
+  onEditMedia: (item: MediaItem) => void;
   onDeleteMedia: (item: MediaItem) => void;
 }
 
@@ -33,6 +34,7 @@ const FOLDERS: MediaFolder[] = [
 export const AdminMediaView: React.FC<AdminMediaViewProps> = ({
   media,
   onUploadMedia,
+  onEditMedia,
   onDeleteMedia
 }) => {
   const [selectedFolder, setSelectedFolder] = useState<MediaFolder>('All');
@@ -148,6 +150,15 @@ export const AdminMediaView: React.FC<AdminMediaViewProps> = ({
                     title="Delete Asset"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => onEditMedia(item)}
+                    className="p-2 bg-white text-slate-900 rounded-lg hover:bg-slate-100 text-xs font-bold shadow-md inline-flex items-center"
+                    title="Edit Asset"
+                  >
+                    <ExternalLink className="w-3.5 h-3.5" />
                   </button>
                 </div>
               </div>
