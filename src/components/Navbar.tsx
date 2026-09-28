@@ -11,7 +11,6 @@ import {
   MapPin, 
   Sparkles,
   ShieldCheck,
-  Camera,
   Upload
 } from 'lucide-react';
 import { Logo } from './Logo';
@@ -30,6 +29,26 @@ interface NavbarProps {
   onOpenAriaValidator?: () => void;
   onOpenLogoUpload?: () => void;
 }
+
+const HeaderBrand: React.FC = () => (
+  <div className="flex items-center gap-2 sm:gap-3 min-w-0" aria-label="PRECIZON Prosthetics & Orthotics">
+    <div className="relative w-10 h-10 sm:w-16 sm:h-16 rounded-full bg-white border-2 border-white/80 shadow-lg flex items-center justify-center overflow-hidden shrink-0">
+      <img src="/assets/precizon_emblem_official.png" alt="" className="w-7 h-8 sm:w-11 sm:h-12 object-contain" aria-hidden="true" />
+    </div>
+    <div className="leading-none text-left min-w-0">
+      <div className="relative text-[1.2rem] sm:text-[2rem] font-extrabold tracking-[0.06em] text-white whitespace-nowrap">
+        PRECIZON
+        <span className="absolute -top-2 left-[78%] flex gap-1" aria-hidden="true">
+          <span className="w-2 h-2 rounded-full bg-[#8DC63F]" />
+          <span className="w-2 h-2 rounded-full bg-[#75AAA7]" />
+        </span>
+      </div>
+      <div className="mt-1 text-[0.46rem] sm:text-[0.72rem] font-bold tracking-[0.2em] sm:tracking-[0.28em] text-white/85 whitespace-nowrap">
+        PROSTHETICS &amp; ORTHOTICS
+      </div>
+    </div>
+  </div>
+);
 
 export const Navbar: React.FC<NavbarProps> = ({ 
   activeTab, 
@@ -190,8 +209,8 @@ export const Navbar: React.FC<NavbarProps> = ({
         Skip to main clinical content
       </a>
       
-      {/* Top Clinical Utility Bar */}
-      <div className={`transition-colors duration-300 text-xs py-1.5 px-4 sm:px-6 lg:px-8 border-b ${
+      {/* Top Clinical Utility Bar (kept in source for accessibility/admin actions; hidden in the visual header) */}
+      {false && <div className={`transition-colors duration-300 text-xs py-1.5 px-4 sm:px-6 lg:px-8 border-b ${
         isTransparent 
           ? 'bg-[#102A34]/85 backdrop-blur-md text-[#F6F5F1] border-white/10' 
           : 'bg-[#102A34] text-[#F6F5F1] border-[#102A34]'
@@ -287,48 +306,26 @@ export const Navbar: React.FC<NavbarProps> = ({
           </div>
 
         </div>
-      </div>
+      </div>}
 
       {/* Main High-End Navigation Bar */}
-      <div className={`w-full transition-all duration-300 ${
-        isTransparent
-          ? 'bg-gradient-to-b from-[#102A34]/80 via-[#102A34]/30 to-transparent border-b border-transparent py-4'
-          : isScrolled 
-            ? 'bg-[#F6F5F1]/95 backdrop-blur-md shadow-xs border-b border-[#A8B2B5]/30 py-3.5' 
-            : 'bg-[#F6F5F1] border-b border-[#A8B2B5]/30 py-4'
-      }`}>
+      <div className="w-full bg-[#102A34]/85 backdrop-blur-md border-b border-white/20 shadow-lg py-4">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
           
           {/* Logo with Direct Upload / Customize Option */}
-          <div className="flex items-center space-x-1.5">
+          <div className="flex items-center min-w-0">
             <button 
               onClick={() => handleNavClick('home')}
               className="flex items-center text-left focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#287A78] rounded-md group"
               id="brand-logo-btn"
               aria-label="PRECIZON Prosthetics and Orthotics Home"
             >
-              <Logo size="md" variant={isTransparent ? 'white' : 'full'} />
+              <HeaderBrand />
             </button>
-
-            {onOpenLogoUpload && (
-              <button
-                type="button"
-                onClick={onOpenLogoUpload}
-                className={`p-1.5 rounded-full transition-all cursor-pointer opacity-70 hover:opacity-100 ${
-                  isTransparent 
-                    ? 'text-white/80 hover:text-white hover:bg-white/20' 
-                    : 'text-[#556970] hover:text-[#287A78] hover:bg-[#75AAA7]/20'
-                }`}
-                title="Upload or change brand logo directly"
-                aria-label="Upload custom brand logo directly"
-              >
-                <Camera className="w-3.5 h-3.5" aria-hidden="true" />
-              </button>
-            )}
           </div>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center space-x-7 xl:space-x-8" aria-label="Main Navigation">
+          <nav className="hidden" aria-label="Main Navigation">
             {primaryDesktopLinks.map((link) => {
               const isActive = activeTab === link.tab;
               return (
@@ -365,7 +362,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           </nav>
 
           {/* Desktop Call to Action Button */}
-          <div className="hidden lg:flex items-center space-x-3">
+          <div className="hidden">
             <button
               onClick={() => handleNavClick('visualizer')}
               id="header-tryon-btn"
@@ -392,12 +389,12 @@ export const Navbar: React.FC<NavbarProps> = ({
           </div>
 
           {/* Mobile Actions: AI Try-On, Direct Call & Drawer Toggle */}
-          <div className="flex lg:hidden items-center space-x-2">
+          <div className="flex items-center gap-1 sm:gap-2 shrink-0">
             <button
               onClick={() => handleNavClick('visualizer')}
               id="mobile-tryon-btn"
               aria-label="Open AI Virtual Fitting Studio"
-              className="px-2.5 py-1.5 rounded-lg bg-[#75AAA7] text-[#102A34] text-xs font-bold flex items-center space-x-1 shadow-sm cursor-pointer"
+              className="px-2 sm:px-3 py-2 rounded-lg bg-[#75AAA7] text-[#102A34] text-xs sm:text-sm font-bold flex items-center space-x-1.5 shadow-sm cursor-pointer whitespace-nowrap"
             >
               <Sparkles className="w-3.5 h-3.5 text-[#102A34]" aria-hidden="true" />
               <span>AI Try-On</span>
@@ -407,7 +404,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               href={`tel:${COMPANY_CONFIG.phone.primaryRaw}`}
               aria-label="Direct telephone call to Greater Noida clinic"
               className={`p-2 rounded-lg transition-colors ${
-                isTransparent ? 'text-white hover:bg-white/10' : 'text-[#102A34] hover:bg-[#EDF2F1]'
+                'text-[#287A78] hover:bg-white/10'
               }`}
             >
               <Phone className="w-4 h-4 text-[#287A78]" aria-hidden="true" />
@@ -416,11 +413,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               ref={menuButtonRef}
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className={`p-2 rounded-lg focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#287A78] transition-colors cursor-pointer ${
-                isTransparent
-                  ? 'text-white hover:bg-white/10'
-                  : 'text-[#102A34] hover:bg-[#EDF2F1]'
-              }`}
+              className="p-2 rounded-lg text-white hover:bg-white/10 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#75AAA7] transition-colors cursor-pointer"
               aria-label={mobileMenuOpen ? 'Close navigation menu drawer' : 'Open navigation menu drawer'}
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-navigation-menu"
@@ -437,7 +430,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           <div
             ref={mobileDrawerRef}
             id="mobile-navigation-menu"
-            className="lg:hidden bg-[#102A34] text-[#F6F5F1] border-b border-[#A8B2B5]/20 px-6 pt-4 pb-8 space-y-4 shadow-2xl animate-in slide-in-from-top-2 duration-200"
+            className="w-full bg-[#102A34] text-[#F6F5F1] border-b border-[#A8B2B5]/20 px-6 pt-4 pb-8 space-y-4 shadow-2xl animate-in slide-in-from-top-2 duration-200"
           >
             <div className="grid grid-cols-1 divide-y divide-white/10">
               {mobileDrawerLinks.map((link) => {
