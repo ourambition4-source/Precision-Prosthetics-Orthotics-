@@ -58,11 +58,11 @@ on public.cms_documents for all
 to authenticated
 using (
   (auth.jwt() -> 'user_metadata' ->> 'role') in ('admin', 'editor')
-  or (auth.jwt() ->> 'email') = 'admin@precisionprosthetics.in'
+  or auth.uid() = 'fd5d76aa-1bd8-4833-840d-e7c1e7ebde28'::uuid
 )
 with check (
   (auth.jwt() -> 'user_metadata' ->> 'role') in ('admin', 'editor')
-  or (auth.jwt() ->> 'email') = 'admin@precisionprosthetics.in'
+  or auth.uid() = 'fd5d76aa-1bd8-4833-840d-e7c1e7ebde28'::uuid
 );
 
 -- Keep the browser-facing client safe: the service-role key must never be put in Vite variables.
