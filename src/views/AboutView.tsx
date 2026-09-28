@@ -6,8 +6,7 @@ import {
   CheckCircle2,
   Building2,
   Award,
-  Sparkles,
-  Upload
+  Sparkles
 } from 'lucide-react';
 import { Logo } from '../components/Logo';
 import { ConsultationCTA } from '../components/ConsultationCTA';
@@ -135,16 +134,6 @@ export const AboutView: React.FC<AboutViewProps> = ({ setActiveTab, onOpenConsul
             {/* Display Official Logo */}
             <div className="p-8 bg-white rounded-2xl border border-[#D5D0C3] shadow-sm flex flex-col items-center justify-center shrink-0 space-y-4">
               <Logo size="xl" vertical={true} />
-              <button
-                type="button"
-                onClick={() => {
-                  window.dispatchEvent(new CustomEvent('ppo_open_logo_upload'));
-                }}
-                className="inline-flex items-center space-x-1.5 px-3.5 py-2 rounded-xl bg-[#FAF9F5] hover:bg-[#F0EEE6] border border-[#D5D0C3] text-xs font-bold text-[#102A34] transition-colors cursor-pointer shadow-xs"
-              >
-                <Upload className="w-3.5 h-3.5 text-[#287A78]" />
-                <span>Upload Custom Logo</span>
-              </button>
             </div>
           </div>
         </div>

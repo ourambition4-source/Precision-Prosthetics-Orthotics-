@@ -13,7 +13,6 @@ import { WhatsAppButton } from './components/WhatsAppButton';
 import { FloatingVisualizerButton } from './components/FloatingVisualizerButton';
 import { ScreenReaderAnnouncer } from './components/ScreenReaderAnnouncer';
 import { AriaValidatorDrawer } from './components/AriaValidatorDrawer';
-import { LogoUploadModal } from './components/LogoUploadModal';
 import { AdminToastProvider } from './components/admin/AdminToast';
 
 import { HomeView } from './views/HomeView';
@@ -47,7 +46,6 @@ export default function App() {
   const [isPreVisitOpen, setIsPreVisitOpen] = useState(false);
   const [isShareReviewOpen, setIsShareReviewOpen] = useState(false);
   const [isAriaValidatorOpen, setIsAriaValidatorOpen] = useState(false);
-  const [isLogoUploadOpen, setIsLogoUploadOpen] = useState(false);
 
   // Sync route with URL hash / pathname on load & hashchange
   useEffect(() => {
@@ -65,13 +63,6 @@ export default function App() {
     handleHashOrPath();
     window.addEventListener('hashchange', handleHashOrPath);
     return () => window.removeEventListener('hashchange', handleHashOrPath);
-  }, []);
-
-  // Global event listener for opening brand logo uploader
-  useEffect(() => {
-    const handleOpenUpload = () => setIsLogoUploadOpen(true);
-    window.addEventListener('ppo_open_logo_upload', handleOpenUpload);
-    return () => window.removeEventListener('ppo_open_logo_upload', handleOpenUpload);
   }, []);
 
   // Auth session listener
@@ -222,7 +213,6 @@ export default function App() {
           setActiveTab={setActiveTab}
           onOpenConsultation={() => setIsConsultationOpen(true)}
           onOpenAriaValidator={() => setIsAriaValidatorOpen(true)}
-          onOpenLogoUpload={() => setIsLogoUploadOpen(true)}
         />
 
         {/* Main Viewport Content */}
@@ -235,7 +225,6 @@ export default function App() {
           setActiveTab={setActiveTab}
           onOpenConsultation={() => setIsConsultationOpen(true)}
           onOpenPrivacy={() => setIsPrivacyOpen(true)}
-          onOpenLogoUpload={() => setIsLogoUploadOpen(true)}
         />
 
         {/* Floating WhatsApp Action Button */}
@@ -312,11 +301,6 @@ export default function App() {
           onClose={() => setIsAriaValidatorOpen(false)}
         />
 
-        {/* Brand Logo Upload & Customizer Modal */}
-        <LogoUploadModal
-          isOpen={isLogoUploadOpen}
-          onClose={() => setIsLogoUploadOpen(false)}
-        />
       </div>
     </AdminToastProvider>
   );

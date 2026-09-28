@@ -100,6 +100,36 @@ export const Logo: React.FC<LogoProps> = ({
     );
   }
 
+  // Use the supplied official PRECIZON logo as the default site branding.
+  // Keep the older inline SVG below as a fallback implementation for easy rollback.
+  if (true) {
+    const defaultLogoSrc = '/assets/precizon_logo_official.png';
+    const defaultImageSizes = {
+      sm: 'w-12 h-12',
+      md: 'w-16 h-16 sm:w-20 sm:h-20',
+      lg: 'w-24 h-24 sm:w-28 sm:h-28',
+      xl: 'w-32 h-32 sm:w-36 sm:h-36'
+    };
+
+    return (
+      <div
+        onClick={onOpenUpload}
+        className={`flex ${vertical ? 'flex-col items-center text-center space-y-2' : 'items-center'} ${
+          onOpenUpload ? 'cursor-pointer group' : ''
+        } ${className}`}
+        title={onOpenUpload ? "Click to customize brand logo" : "PRECIZON Prosthetics & Orthotics"}
+      >
+        <div className={`${variant === 'icon' ? iconSizes[size] : defaultImageSizes[size]} shrink-0 flex items-center justify-center overflow-hidden rounded-xl bg-white border border-white/30 shadow-md transition-transform ${onOpenUpload ? 'group-hover:scale-105' : ''}`}>
+          <img
+            src={defaultLogoSrc}
+            alt="PRECIZON Prosthetics & Orthotics"
+            className="w-full h-full object-contain"
+          />
+        </div>
+      </div>
+    );
+  }
+
   // Default Vector SVG Logo
   return (
     <div 
