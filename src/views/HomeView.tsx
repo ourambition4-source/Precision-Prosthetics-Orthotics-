@@ -54,6 +54,9 @@ export const HomeView: React.FC<HomeViewProps> = ({
     updateData();
     const unsubProd = productStore.subscribe(updateData);
     const unsubTest = testimonialStore.subscribe(updateData);
+    // Refresh published products for public visitors so newly added CMS
+    // products appear across devices without relying on local storage.
+    void productStore.syncFromCloud();
     return () => {
       unsubProd();
       unsubTest();

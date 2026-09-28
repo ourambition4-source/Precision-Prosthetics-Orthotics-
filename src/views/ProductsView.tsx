@@ -41,6 +41,10 @@ export const ProductsView: React.FC<ProductsViewProps> = ({
     const unsub = productStore.subscribe(() => {
       setProducts(productStore.getPublished());
     });
+    // Retry the cloud hydration when visitors open the catalog. This keeps
+    // products published by an admin visible even if the initial store boot
+    // request completed before this view mounted or was temporarily offline.
+    void productStore.syncFromCloud();
     return unsub;
   }, []);
 
