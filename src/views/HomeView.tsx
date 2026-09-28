@@ -114,11 +114,11 @@ export const HomeView: React.FC<HomeViewProps> = ({
               className="group cursor-pointer bg-white rounded-2xl overflow-hidden border border-[#A8B2B5]/30 hover:border-[#287A78]/50 shadow-xs hover:shadow-lg transition-all duration-300 flex flex-col"
               id="card-care-prosthetics"
             >
-              <div className="aspect-4/3 w-full overflow-hidden bg-[#EDF2F1]">
+              <div className="aspect-[4/5] w-full overflow-hidden bg-[#F3F1EA]">
                 <img
-                  src="/assets/precizon_custom_prosthetic_leg.png"
+                  src="/assets/precizon_custom_prosthetic_leg.jpeg"
                   alt="Custom prosthetic leg and clinical support"
-                  className="w-full h-full object-cover group-hover:scale-103 transition-transform duration-500"
+                  className="w-full h-full object-contain group-hover:scale-[1.01] transition-transform duration-500"
                 />
               </div>
               <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between">
