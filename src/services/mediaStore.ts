@@ -130,7 +130,7 @@ class MediaStore {
 
   public async syncFromCloud() {
     await syncCmsCollection('media', this.media, (items) => {
-      this.media = items;
+      this.media = items.filter((item) => item.id !== 'brand-logo');
       this.notify();
     });
   }

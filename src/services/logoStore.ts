@@ -1,3 +1,5 @@
+import { supabase } from '../lib/supabase';
+
 const LOGO_STORAGE_KEY = 'ppo_custom_brand_logo_v1';
 const LOGO_SCALE_KEY = 'ppo_custom_brand_logo_scale_v1';
 const LOGO_EVENT = 'ppo_brand_logo_updated';
@@ -15,6 +17,23 @@ class LogoStore {
 
   constructor() {
     this.load();
+    void this.syncFromCloud();
+  }
+
+  private async syncFromCloud() {
+    const { data, error } = await supabase
+      .from('cms_documents')
+      .select('data')
+      .eq('entity_type', 'media')
+      .eq('id', 'brand-logo')
+      .maybeSingle();
+    if (error || !data?.data) return;
+    const remote = data.data as LogoConfig;
+    this.customLogoUrl = remote.customLogoUrl || null;
+    this.scalePercent = remote.scalePercent || 100;
+    this.updatedAt = remote.updatedAt || null;
+    if (this.customLogoUrl) this.updateFavicon(this.customLogoUrl);
+    this.notify();
   }
 
   private load() {
@@ -53,6 +72,7 @@ class LogoStore {
     try {
       localStorage.setItem(LOGO_STORAGE_KEY, dataUrl);
       localStorage.setItem(LOGO_SCALE_KEY, scale.toString());
+      void this.persistToCloud();
       this.updateFavicon(dataUrl);
     } catch (e) {
       console.warn('Failed to save logo to localStorage', e);
@@ -65,6 +85,7 @@ class LogoStore {
     this.scalePercent = scale;
     try {
       localStorage.setItem(LOGO_SCALE_KEY, scale.toString());
+      void this.persistToCloud();
     } catch (e) {
       // ignore
     }
@@ -79,12 +100,25 @@ class LogoStore {
     try {
       localStorage.removeItem(LOGO_STORAGE_KEY);
       localStorage.removeItem(LOGO_SCALE_KEY);
+      void supabase.from('cms_documents').delete().eq('entity_type', 'media').eq('id', 'brand-logo');
       this.restoreDefaultFavicon();
     } catch (e) {
       // ignore
     }
 
     this.notify();
+  }
+
+  private async persistToCloud() {
+    const { data: session } = await supabase.auth.getSession();
+    if (!session.session) return;
+    const { error } = await supabase.from('cms_documents').upsert({
+      id: 'brand-logo',
+      entity_type: 'media',
+      status: 'published',
+      data: this.getLogoConfig()
+    }, { onConflict: 'id' });
+    if (error) console.warn('[CMS] Could not save brand logo', error.message);
   }
 
   private updateFavicon(iconUrl: string) {
