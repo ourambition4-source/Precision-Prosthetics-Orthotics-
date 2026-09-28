@@ -37,10 +37,10 @@ export const Footer: React.FC<FooterProps> = ({
 
   return (
     <footer className="bg-[#102A34] text-[#F6F5F1] border-t border-[#A8B2B5]/20" id="site-footer">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
         
         {/* Main Columns */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-14">
           
           {/* Brand Column */}
           <div className="lg:col-span-4 space-y-6">
@@ -172,11 +172,11 @@ export const Footer: React.FC<FooterProps> = ({
         </div>
 
         {/* Legal and Disclaimer Notice */}
-        <div className="mt-16 pt-8 border-t border-[#A8B2B5]/20 text-xs text-[#A8B2B5] space-y-4">
-          <div className="bg-[#15282F] p-4 rounded-xl border border-[#A8B2B5]/20 leading-relaxed text-[11px] text-[#A8B2B5]">
-            <span className="font-semibold text-[#F6F5F1] block mb-1">Medical Disclaimer:</span>
-            Information on this website is for educational purposes and does not constitute formal medical diagnosis or guaranteed treatment outcomes. Every prosthetic and orthotic device is individually evaluated, prescribed, and fitted by certified clinical practitioners in accordance with individual anatomical requirements.
-          </div>
+        <div className="mt-12 pt-6 border-t border-[#A8B2B5]/20 text-xs text-[#A8B2B5] space-y-4">
+          <p className="max-w-4xl leading-relaxed text-[11px] text-[#A8B2B5]/90">
+            <span className="font-semibold text-[#F6F5F1]">Medical disclaimer:</span>{' '}
+            Information is educational and does not constitute formal diagnosis or guaranteed treatment outcomes. Devices are individually evaluated, prescribed, and fitted by certified clinical practitioners.
+          </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2 text-[11px] text-[#A8B2B5]">
             <p>© {new Date().getFullYear()} {COMPANY_CONFIG.companyName}. All rights reserved.</p>

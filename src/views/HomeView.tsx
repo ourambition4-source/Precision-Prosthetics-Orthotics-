@@ -510,16 +510,16 @@ export const HomeView: React.FC<HomeViewProps> = ({
           05. SIMPLIFIED 4-STEP PATIENT JOURNEY
       -------------------------------------------------------------- */}
       <section 
-        className="order-6 py-20 lg:py-24 bg-[#EDF2F1] border-b border-[#A8B2B5]/30"
+        className="order-6 py-24 lg:py-32 bg-[#102A34] text-[#F6F5F1] border-b border-[#2C5765]"
         aria-label="Patient Journey"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Section Header */}
           <div className="max-w-2xl mb-14">
-            <span className="text-[11px] font-bold uppercase tracking-widest text-[#287A78] block mb-2">
+            <span className="text-[11px] font-bold uppercase tracking-widest text-[#75AAA7] block mb-2">
               PATIENT JOURNEY
             </span>
-            <h2 className="text-3xl sm:text-4xl font-editorial font-medium text-[#102A34] tracking-tight">
+            <h2 className="text-3xl sm:text-4xl font-editorial font-medium text-[#F6F5F1] tracking-tight">
               A guided path to independent mobility.
             </h2>
           </div>
@@ -527,58 +527,58 @@ export const HomeView: React.FC<HomeViewProps> = ({
           {/* 4 Macro Stages Connected by Subtle Line */}
           <div className="relative">
             {/* Desktop Connector Line */}
-            <div className="hidden lg:block absolute top-7 left-8 right-8 h-[2px] bg-[#A8B2B5]/40 -z-0" />
+            <div className="hidden lg:block absolute top-7 left-8 right-8 h-px bg-[#75AAA7]/40 -z-0" />
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 relative z-10">
               
               {/* Step 01 */}
-              <div className="bg-white lg:bg-transparent p-6 lg:p-0 rounded-xl lg:rounded-none border lg:border-none border-[#A8B2B5]/30 space-y-3">
-                <div className="w-12 h-12 rounded-full bg-[#102A34] text-[#F6F5F1] font-mono font-bold flex items-center justify-center text-sm shadow-xs border-2 border-white lg:border-[#EDF2F1]">
+              <div className="p-0 space-y-4">
+                <div className="w-12 h-12 rounded-full bg-[#75AAA7] text-[#102A34] font-mono font-bold flex items-center justify-center text-sm shadow-xs border-2 border-[#102A34]">
                   01
                 </div>
-                <h3 className="text-base font-bold text-[#102A34]">
+                <h3 className="text-base font-bold text-[#F6F5F1]">
                   Consultation
                 </h3>
-                <p className="text-xs text-[#5D6B70] leading-relaxed">
+                <p className="text-xs text-[#A8B2B5] leading-relaxed">
                   Initial discussion of your mobility goals, medical history, and everyday functional needs.
                 </p>
               </div>
 
               {/* Step 02 */}
-              <div className="bg-white lg:bg-transparent p-6 lg:p-0 rounded-xl lg:rounded-none border lg:border-none border-[#A8B2B5]/30 space-y-3">
-                <div className="w-12 h-12 rounded-full bg-[#102A34] text-[#F6F5F1] font-mono font-bold flex items-center justify-center text-sm shadow-xs border-2 border-white lg:border-[#EDF2F1]">
+              <div className="p-0 space-y-4">
+                <div className="w-12 h-12 rounded-full bg-transparent text-[#75AAA7] font-mono font-bold flex items-center justify-center text-sm shadow-xs border border-[#75AAA7]">
                   02
                 </div>
-                <h3 className="text-base font-bold text-[#102A34]">
+                <h3 className="text-base font-bold text-[#F6F5F1]">
                   Assessment &amp; Planning
                 </h3>
-                <p className="text-xs text-[#5D6B70] leading-relaxed">
+                <p className="text-xs text-[#A8B2B5] leading-relaxed">
                   Comprehensive limb measurements, anatomical evaluation, and personalized device architecture.
                 </p>
               </div>
 
               {/* Step 03 */}
-              <div className="bg-white lg:bg-transparent p-6 lg:p-0 rounded-xl lg:rounded-none border lg:border-none border-[#A8B2B5]/30 space-y-3">
-                <div className="w-12 h-12 rounded-full bg-[#287A78] text-[#F6F5F1] font-mono font-bold flex items-center justify-center text-sm shadow-xs border-2 border-white lg:border-[#EDF2F1]">
+              <div className="p-0 space-y-4">
+                <div className="w-12 h-12 rounded-full bg-[#287A78] text-[#F6F5F1] font-mono font-bold flex items-center justify-center text-sm shadow-xs border border-[#75AAA7]">
                   03
                 </div>
-                <h3 className="text-base font-bold text-[#102A34]">
+                <h3 className="text-base font-bold text-[#F6F5F1]">
                   Fitting &amp; Rehabilitation
                 </h3>
-                <p className="text-xs text-[#5D6B70] leading-relaxed">
+                <p className="text-xs text-[#A8B2B5] leading-relaxed">
                   Diagnostic socket verification, dynamic gait alignment, and clinician-guided mobility coaching.
                 </p>
               </div>
 
               {/* Step 04 */}
-              <div className="bg-white lg:bg-transparent p-6 lg:p-0 rounded-xl lg:rounded-none border lg:border-none border-[#A8B2B5]/30 space-y-3">
-                <div className="w-12 h-12 rounded-full bg-[#102A34] text-[#F6F5F1] font-mono font-bold flex items-center justify-center text-sm shadow-xs border-2 border-white lg:border-[#EDF2F1]">
+              <div className="p-0 space-y-4">
+                <div className="w-12 h-12 rounded-full bg-transparent text-[#75AAA7] font-mono font-bold flex items-center justify-center text-sm shadow-xs border border-[#75AAA7]">
                   04
                 </div>
-                <h3 className="text-base font-bold text-[#102A34]">
+                <h3 className="text-base font-bold text-[#F6F5F1]">
                   Follow-Up
                 </h3>
-                <p className="text-xs text-[#5D6B70] leading-relaxed">
+                <p className="text-xs text-[#A8B2B5] leading-relaxed">
                   Scheduled follow-ups to adapt to limb changes, maintain components, and ensure long-term comfort.
                 </p>
               </div>
@@ -587,10 +587,10 @@ export const HomeView: React.FC<HomeViewProps> = ({
           </div>
 
           {/* Journey Action Link */}
-          <div className="mt-12 pt-6 border-t border-[#A8B2B5]/30">
+          <div className="mt-14 pt-6 border-t border-[#2C5765]">
             <button
               onClick={() => navigateTo('journey')}
-              className="inline-flex items-center text-xs font-bold text-[#102A34] hover:text-[#287A78] transition-colors group"
+              className="inline-flex items-center text-xs font-bold text-[#F6F5F1] hover:text-[#75AAA7] transition-colors group"
             >
               <span>View Complete Patient Journey</span>
               <ArrowRight className="w-3.5 h-3.5 ml-1.5 transition-transform group-hover:translate-x-1 text-[#287A78]" />
@@ -603,7 +603,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
           06. TESTIMONIALS (Max 3 Approved Testimonials)
       -------------------------------------------------------------- */}
       <section 
-        className="order-7 py-20 lg:py-24 border-b border-[#A8B2B5]/30"
+        className="order-7 py-24 lg:py-32 bg-[#F6F5F1] border-b border-[#D5D0C3]"
         aria-label="Patient Testimonials"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -632,27 +632,27 @@ export const HomeView: React.FC<HomeViewProps> = ({
               <div
                 key={item.id}
                 onClick={() => setSelectedTestimonial(item)}
-                className="group cursor-pointer bg-white rounded-2xl p-6 sm:p-7 border border-[#A8B2B5]/30 hover:border-[#287A78]/50 shadow-xs hover:shadow-lg transition-all duration-300 flex flex-col justify-between"
+                className="group cursor-pointer p-1 sm:p-2 border-t border-[#D5D0C3] hover:border-[#287A78] transition-colors duration-300 flex flex-col justify-between"
               >
                 <div className="space-y-4">
                   {/* Rating + Quote icon */}
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-center justify-between pt-5">
                     <div className="flex items-center text-amber-500">
                       {Array.from({ length: item.rating || 5 }).map((_, i) => (
                         <Star key={i} className="w-3.5 h-3.5 fill-current" />
                       ))}
                     </div>
-                    <Quote className="w-4 h-4 text-[#287A78]/50 group-hover:text-[#287A78] transition-colors" />
+                    <Quote className="w-6 h-6 text-[#287A78]/60 group-hover:text-[#287A78] transition-colors" />
                   </div>
 
                   {/* Short Quote */}
-                  <p className="text-xs sm:text-sm text-[#15282F] leading-relaxed line-clamp-4 italic">
+                  <p className="text-base sm:text-lg text-[#15282F] leading-relaxed line-clamp-4 italic font-editorial">
                     "{item.quote}"
                   </p>
                 </div>
 
                 {/* Patient Bio */}
-                <div className="pt-6 mt-4 border-t border-[#A8B2B5]/20 flex items-center justify-between">
+                <div className="pt-6 mt-6 border-t border-[#D5D0C3] flex items-center justify-between">
                   <div>
                     <h4 className="text-xs font-bold text-[#102A34] group-hover:text-[#287A78] transition-colors">
                       {item.name}
@@ -675,10 +675,11 @@ export const HomeView: React.FC<HomeViewProps> = ({
           07. FINAL CONSULTATION CTA
       -------------------------------------------------------------- */}
       <section 
-        className="order-8 py-20 lg:py-24 bg-[#102A34] text-[#F6F5F1]"
+        className="order-8 relative overflow-hidden py-24 lg:py-32 bg-[#0B2028] text-[#F6F5F1]"
         aria-label="Request Consultation"
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <div className="absolute inset-0 pointer-events-none opacity-30 bg-[radial-gradient(circle_at_50%_0%,#287A78_0%,transparent_55%)]" />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
           <div className="max-w-2xl mx-auto space-y-6">
             <span className="text-[11px] font-bold uppercase tracking-widest text-[#75AAA7] block">
               START YOUR JOURNEY
