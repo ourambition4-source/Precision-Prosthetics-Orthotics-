@@ -1,4 +1,5 @@
 import { AdminRole, AdminSession, AdminUser } from '../types';
+import { isSupabaseConfigured, supabase } from '../lib/supabase';
 
 const AUTH_STORAGE_KEY = 'ppo_admin_auth_session_v1';
 const AUTH_EVENT = 'ppo_admin_auth_updated';
@@ -78,6 +79,40 @@ class AdminAuthService {
     await new Promise((res) => setTimeout(res, 300));
 
     const cleanEmail = email.trim().toLowerCase();
+
+    // Production authentication uses Supabase Auth. The local demo accounts
+    // below remain only as a development fallback when Supabase is unavailable.
+    if (isSupabaseConfigured()) {
+      const { data, error } = await supabase.auth.signInWithPassword({
+        email: cleanEmail,
+        password: passwordAttempt
+      });
+
+      if (!error && data.user) {
+        const metadata = data.user.user_metadata || {};
+        const role: AdminRole = metadata.role === 'editor' ? 'editor' : 'admin';
+        const user: AdminUser = {
+          id: data.user.id,
+          email: data.user.email || cleanEmail,
+          name: metadata.name || metadata.full_name || cleanEmail.split('@')[0],
+          role,
+          avatarUrl: metadata.avatar_url,
+          lastLogin: new Date().toISOString()
+        };
+        const session: AdminSession = {
+          token: data.session?.access_token || `supabase_${Date.now()}`,
+          user,
+          expiresAt: data.session?.expires_at ? data.session.expires_at * 1000 : Date.now() + 3600000
+        };
+        this.session = session;
+        localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(session));
+        this.notify();
+        return { success: true, user };
+      }
+
+      return { success: false, error: error?.message || 'Supabase sign-in failed.' };
+    }
+
     const account = DEFAULT_ACCOUNTS.find((a) => a.email.toLowerCase() === cleanEmail);
 
     if (!account) {
@@ -111,6 +146,9 @@ class AdminAuthService {
   }
 
   public logout() {
+    if (isSupabaseConfigured()) {
+      void supabase.auth.signOut();
+    }
     this.session = null;
     localStorage.removeItem(AUTH_STORAGE_KEY);
     this.notify();
