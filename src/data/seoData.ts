@@ -16,7 +16,7 @@ export const SEO_PAGE_REGISTRY: Record<string, PageSEOMetadata> = {
     canonicalPath: '/',
     ogType: 'website',
     breadcrumbs: [
-      { name: 'Home', item: 'https://www.precizonpo.in/' }
+      { name: 'Home', item: 'https://precizon.in/' }
     ],
     clinicalFocus: 'Full-spectrum personalized prosthetic, orthotic, and gait rehabilitation care.'
   },
@@ -27,8 +27,8 @@ export const SEO_PAGE_REGISTRY: Record<string, PageSEOMetadata> = {
     canonicalPath: '/#prosthetics',
     ogType: 'website',
     breadcrumbs: [
-      { name: 'Home', item: 'https://www.precizonpo.in/' },
-      { name: 'Prosthetics', item: 'https://www.precizonpo.in/#prosthetics' }
+      { name: 'Home', item: 'https://precizon.in/' },
+      { name: 'Prosthetics', item: 'https://precizon.in/#prosthetics' }
     ],
     clinicalFocus: 'Upper & lower limb prosthetics, myoelectric sensors, dynamic carbon keels, and custom silicone sockets.'
   },
@@ -39,8 +39,8 @@ export const SEO_PAGE_REGISTRY: Record<string, PageSEOMetadata> = {
     canonicalPath: '/#orthotics',
     ogType: 'website',
     breadcrumbs: [
-      { name: 'Home', item: 'https://www.precizonpo.in/' },
-      { name: 'Orthotics', item: 'https://www.precizonpo.in/#orthotics' }
+      { name: 'Home', item: 'https://precizon.in/' },
+      { name: 'Orthotics', item: 'https://precizon.in/#orthotics' }
     ],
     clinicalFocus: 'Dynamic energy-storing AFOs, pediatric supramalleolar orthoses, and biomechanical gait correction.'
   },
@@ -51,8 +51,8 @@ export const SEO_PAGE_REGISTRY: Record<string, PageSEOMetadata> = {
     canonicalPath: '/#products',
     ogType: 'website',
     breadcrumbs: [
-      { name: 'Home', item: 'https://www.precizonpo.in/' },
-      { name: 'Products', item: 'https://www.precizonpo.in/#products' }
+      { name: 'Home', item: 'https://precizon.in/' },
+      { name: 'Products', item: 'https://precizon.in/#products' }
     ],
     clinicalFocus: 'High-impact carbon fiber, microprocessor hydraulics, and personalized aesthetic silicone finishes.'
   },
@@ -63,8 +63,8 @@ export const SEO_PAGE_REGISTRY: Record<string, PageSEOMetadata> = {
     canonicalPath: '/#visualizer',
     ogType: 'website',
     breadcrumbs: [
-      { name: 'Home', item: 'https://www.precizonpo.in/' },
-      { name: 'Virtual Fitting', item: 'https://www.precizonpo.in/#visualizer' }
+      { name: 'Home', item: 'https://precizon.in/' },
+      { name: 'Virtual Fitting', item: 'https://precizon.in/#visualizer' }
     ],
     clinicalFocus: 'AI-assisted pre-consultation visual fitting, socket alignment, and K-level mobility rating.'
   },
@@ -75,8 +75,8 @@ export const SEO_PAGE_REGISTRY: Record<string, PageSEOMetadata> = {
     canonicalPath: '/#rehabilitation',
     ogType: 'website',
     breadcrumbs: [
-      { name: 'Home', item: 'https://www.precizonpo.in/' },
-      { name: 'Rehabilitation', item: 'https://www.precizonpo.in/#rehabilitation' }
+      { name: 'Home', item: 'https://precizon.in/' },
+      { name: 'Rehabilitation', item: 'https://precizon.in/#rehabilitation' }
     ],
     clinicalFocus: 'Phase 1–4 amputee gait restoration, stumble recovery drills, and daily mobility coaching.'
   },
@@ -87,8 +87,8 @@ export const SEO_PAGE_REGISTRY: Record<string, PageSEOMetadata> = {
     canonicalPath: '/#stories',
     ogType: 'website',
     breadcrumbs: [
-      { name: 'Home', item: 'https://www.precizonpo.in/' },
-      { name: 'Patient Stories', item: 'https://www.precizonpo.in/#stories' }
+      { name: 'Home', item: 'https://precizon.in/' },
+      { name: 'Patient Stories', item: 'https://precizon.in/#stories' }
     ],
     clinicalFocus: 'Documented functional outcomes, return-to-work case studies, and athletic milestones.'
   },
@@ -99,8 +99,8 @@ export const SEO_PAGE_REGISTRY: Record<string, PageSEOMetadata> = {
     canonicalPath: '/#journey',
     ogType: 'website',
     breadcrumbs: [
-      { name: 'Home', item: 'https://www.precizonpo.in/' },
-      { name: 'Patient Journey', item: 'https://www.precizonpo.in/#journey' }
+      { name: 'Home', item: 'https://precizon.in/' },
+      { name: 'Patient Journey', item: 'https://precizon.in/#journey' }
     ],
     clinicalFocus: 'Transparent 5-step clinical methodology prioritizing socket comfort and residual limb health.'
   },
@@ -111,8 +111,8 @@ export const SEO_PAGE_REGISTRY: Record<string, PageSEOMetadata> = {
     canonicalPath: '/#resources',
     ogType: 'website',
     breadcrumbs: [
-      { name: 'Home', item: 'https://www.precizonpo.in/' },
-      { name: 'Resources & AEO', item: 'https://www.precizonpo.in/#resources' }
+      { name: 'Home', item: 'https://precizon.in/' },
+      { name: 'Resources & AEO', item: 'https://precizon.in/#resources' }
     ],
     clinicalFocus: 'Evidence-based patient education, clinical FAQs, and voice-search optimized knowledge base.'
   },
@@ -123,8 +123,8 @@ export const SEO_PAGE_REGISTRY: Record<string, PageSEOMetadata> = {
     canonicalPath: '/#about',
     ogType: 'website',
     breadcrumbs: [
-      { name: 'Home', item: 'https://www.precizonpo.in/' },
-      { name: 'About Clinic', item: 'https://www.precizonpo.in/#about' }
+      { name: 'Home', item: 'https://precizon.in/' },
+      { name: 'About Clinic', item: 'https://precizon.in/#about' }
     ],
     clinicalFocus: 'Clinical certifications, ethical transparency, custom fabrication lab, and multidisciplinary care.'
   },
@@ -135,8 +135,8 @@ export const SEO_PAGE_REGISTRY: Record<string, PageSEOMetadata> = {
     canonicalPath: '/#contact',
     ogType: 'website',
     breadcrumbs: [
-      { name: 'Home', item: 'https://www.precizonpo.in/' },
-      { name: 'Contact & Directions', item: 'https://www.precizonpo.in/#contact' }
+      { name: 'Home', item: 'https://precizon.in/' },
+      { name: 'Contact & Directions', item: 'https://precizon.in/#contact' }
     ],
     clinicalFocus: 'Clinic appointments, accessible elevator entrance, emergency socket repairs, and direct contact channels.'
   }

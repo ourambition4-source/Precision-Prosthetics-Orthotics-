@@ -100,8 +100,8 @@ export const COMPANY_CONFIG: CompanyConfig = {
     appointmentNote: 'Prior appointment recommended for thorough clinical assessments and socket alignment reviews.'
   },
   website: {
-    domain: 'www.precizonpo.in',
-    url: 'https://www.precizonpo.in'
+    domain: 'precizon.in',
+    url: 'https://precizon.in'
   },
   maps: {
     embedQuery: 'PRECIZON Prosthetics and Orthotics, Gaur City Centre, Greater Noida West',

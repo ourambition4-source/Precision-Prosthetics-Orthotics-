@@ -29,4 +29,4 @@ User-agent: Applebot
 Allow: /
 
 # XML Sitemap Index
-Sitemap: https://www.precizonpo.in/sitemap.xml
+Sitemap: https://precizon.in/sitemap.xml

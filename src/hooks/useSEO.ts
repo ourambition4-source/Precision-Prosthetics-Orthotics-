@@ -32,7 +32,7 @@ export function useSEO(activeTab: string) {
     keywordsTag.setAttribute('content', meta.keywords);
 
     // 4. Update Canonical Link
-    const baseUrl = 'https://www.precizonpo.in';
+    const baseUrl = 'https://precizon.in';
     const fullCanonical = `${baseUrl}${meta.canonicalPath === '/' ? '' : meta.canonicalPath}`;
     let canonicalLink = document.querySelector('link[rel="canonical"]');
     if (!canonicalLink) {
