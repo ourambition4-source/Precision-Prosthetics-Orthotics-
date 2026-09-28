@@ -52,7 +52,7 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
   const [description, setDescription] = useState('');
   const [featuredImage, setFeaturedImage] = useState('');
   const [additionalImages, setAdditionalImages] = useState<string[]>([]);
-  const [newAddImageUrl, setNewAddImageUrl] = useState('');
+  const [newGalleryImage, setNewGalleryImage] = useState('');
 
   // Clinical Details
   const [indication, setIndication] = useState('');
@@ -76,6 +76,7 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
   const [errors, setErrors] = useState<Record<string, string>>({});
 
   useEffect(() => {
+    setNewGalleryImage('');
     if (product) {
       setName(product.name || '');
       setSlug(product.slug || '');
@@ -157,9 +158,9 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
   };
 
   const handleAddAdditionalImage = () => {
-    if (newAddImageUrl.trim()) {
-      setAdditionalImages([...additionalImages, newAddImageUrl.trim()]);
-      setNewAddImageUrl('');
+    if (newGalleryImage.trim()) {
+      setAdditionalImages([...additionalImages, newGalleryImage.trim()]);
+      setNewGalleryImage('');
     }
   };
 
@@ -570,18 +571,19 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
                   Add supplementary clinical views, close-up details, or socket integration photos.
                 </p>
 
-                <div className="flex space-x-2">
-                  <input
-                    type="url"
-                    value={newAddImageUrl}
-                    onChange={(e) => setNewAddImageUrl(e.target.value)}
-                    placeholder="Paste image URL (https://...)"
-                    className="flex-1 px-3 py-1.5 text-xs border border-slate-300 rounded-lg focus:ring-2 focus:ring-sky-500 focus:outline-hidden"
-                  />
+                <ImageUploader
+                  label="Upload Gallery Image"
+                  value={newGalleryImage}
+                  onChange={setNewGalleryImage}
+                  folder="Products"
+                  helperText="Upload JPG, PNG, or WEBP, or paste a direct image URL."
+                />
+                <div className="flex justify-end">
                   <button
                     type="button"
                     onClick={handleAddAdditionalImage}
-                    className="px-3 py-1.5 bg-sky-600 hover:bg-sky-700 text-white rounded-lg text-xs font-semibold inline-flex items-center space-x-1"
+                    disabled={!newGalleryImage.trim()}
+                    className="px-3 py-1.5 bg-sky-600 hover:bg-sky-700 disabled:opacity-50 disabled:cursor-not-allowed text-white rounded-lg text-xs font-semibold inline-flex items-center space-x-1"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     <span>Add to Gallery</span>
