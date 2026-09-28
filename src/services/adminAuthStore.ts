@@ -110,7 +110,12 @@ class AdminAuthService {
         return { success: true, user };
       }
 
-      return { success: false, error: error?.message || 'Supabase sign-in failed.' };
+      // Keep the seeded administrator usable while the first Supabase Auth
+      // account is being provisioned. Once a matching Supabase user exists,
+      // successful sign-in above takes precedence and creates the shared session.
+      if (error?.message && !/invalid login credentials|user not found/i.test(error.message)) {
+        return { success: false, error: error.message };
+      }
     }
 
     const account = DEFAULT_ACCOUNTS.find((a) => a.email.toLowerCase() === cleanEmail);
