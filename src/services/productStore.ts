@@ -1,4 +1,5 @@
 import { Product, ProductCategory, ProductSide, ProductStatus } from '../types';
+import { deleteCmsDocument, pushCmsCollection, syncCmsCollection } from './cmsSync';
 
 const PRODUCT_STORAGE_KEY = 'ppo_cms_products_v1';
 const PRODUCT_EVENT = 'ppo_cms_products_updated';
@@ -281,6 +282,7 @@ class ProductStore {
 
   constructor() {
     this.load();
+    void this.syncFromCloud();
   }
 
   private load() {
@@ -301,10 +303,18 @@ class ProductStore {
   private save() {
     try {
       localStorage.setItem(PRODUCT_STORAGE_KEY, JSON.stringify(this.products));
+      void pushCmsCollection('product', this.products, (item) => item.slug);
       this.notify();
     } catch (e) {
       console.error('Failed to save products', e);
     }
+  }
+
+  public async syncFromCloud() {
+    await syncCmsCollection('product', this.products, (items) => {
+      this.products = items;
+      this.notify();
+    }, (item) => item.slug);
   }
 
   public getAll(): Product[] {
@@ -368,6 +378,7 @@ class ProductStore {
     this.products = this.products.filter((p) => p.id !== id);
     if (this.products.length !== initialLen) {
       this.save();
+      void deleteCmsDocument('product', id);
       return true;
     }
     return false;

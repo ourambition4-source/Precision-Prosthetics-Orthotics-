@@ -1,4 +1,5 @@
 import { MediaFolder, MediaItem } from '../types';
+import { deleteCmsDocument, pushCmsCollection, syncCmsCollection } from './cmsSync';
 
 const MEDIA_STORAGE_KEY = 'ppo_cms_media_v1';
 const MEDIA_EVENT = 'ppo_cms_media_updated';
@@ -99,6 +100,7 @@ class MediaStore {
 
   constructor() {
     this.load();
+    void this.syncFromCloud();
   }
 
   private load() {
@@ -119,10 +121,18 @@ class MediaStore {
   private save() {
     try {
       localStorage.setItem(MEDIA_STORAGE_KEY, JSON.stringify(this.media));
+      void pushCmsCollection('media', this.media);
       this.notify();
     } catch (e) {
       console.error('Failed to save media', e);
     }
+  }
+
+  public async syncFromCloud() {
+    await syncCmsCollection('media', this.media, (items) => {
+      this.media = items;
+      this.notify();
+    });
   }
 
   public getAll(): MediaItem[] {
@@ -161,6 +171,7 @@ class MediaStore {
     this.media = this.media.filter((m) => m.id !== id);
     if (this.media.length !== len) {
       this.save();
+      void deleteCmsDocument('media', id);
       return true;
     }
     return false;

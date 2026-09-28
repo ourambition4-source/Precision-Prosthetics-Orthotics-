@@ -1,5 +1,6 @@
 import { BusinessContactSettings, HomepageContentSettings, SeoSettings, SocialLinksSettings } from '../types';
 import { COMPANY_CONFIG } from '../data/companyConfig';
+import { pullCmsCollection, pushCmsCollection } from './cmsSync';
 
 const SETTINGS_STORAGE_KEY = 'ppo_cms_site_settings_v1';
 const SETTINGS_EVENT = 'ppo_cms_site_settings_updated';
@@ -72,6 +73,7 @@ class SettingsStore {
 
   constructor() {
     this.load();
+    void this.syncFromCloud();
   }
 
   private load() {
@@ -98,9 +100,26 @@ class SettingsStore {
   private save() {
     try {
       localStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify(this.settings));
+      void pushCmsCollection('site_settings', [{ id: 'site-settings', ...this.settings }]);
       this.notify();
     } catch (e) {
       console.error('Failed to save settings', e);
+    }
+  }
+
+  public async syncFromCloud() {
+    const remote = await pullCmsCollection<FullSiteSettings & { id: string }>('site_settings');
+    if (remote && remote.length > 0) {
+      const { id: _id, ...settings } = remote[0];
+      this.settings = {
+        business: { ...INITIAL_SETTINGS.business, ...(settings.business || {}) },
+        social: { ...INITIAL_SETTINGS.social, ...(settings.social || {}) },
+        homepage: { ...INITIAL_SETTINGS.homepage, ...(settings.homepage || {}) },
+        seo: { ...INITIAL_SETTINGS.seo, ...(settings.seo || {}) }
+      };
+      this.notify();
+    } else {
+      await pushCmsCollection('site_settings', [{ id: 'site-settings', ...this.settings }]);
     }
   }
 

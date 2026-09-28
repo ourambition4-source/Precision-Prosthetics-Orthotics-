@@ -1,4 +1,5 @@
 import { ResourceArticle, ResourceCategory } from '../types';
+import { deleteCmsDocument, pushCmsCollection, syncCmsCollection } from './cmsSync';
 
 const RESOURCES_STORAGE_KEY = 'ppo_cms_resources_v1';
 const RESOURCES_EVENT = 'ppo_cms_resources_updated';
@@ -111,6 +112,7 @@ class ResourcesStore {
 
   constructor() {
     this.load();
+    void this.syncFromCloud();
   }
 
   private load() {
@@ -131,10 +133,18 @@ class ResourcesStore {
   private save() {
     try {
       localStorage.setItem(RESOURCES_STORAGE_KEY, JSON.stringify(this.articles));
+      void pushCmsCollection('resource', this.articles, (item) => item.slug);
       this.notify();
     } catch (e) {
       console.error('Failed to save resources', e);
     }
+  }
+
+  public async syncFromCloud() {
+    await syncCmsCollection('resource', this.articles, (items) => {
+      this.articles = items;
+      this.notify();
+    }, (item) => item.slug);
   }
 
   public getAll(): ResourceArticle[] {
@@ -197,6 +207,7 @@ class ResourcesStore {
     this.articles = this.articles.filter((a) => a.id !== id);
     if (this.articles.length !== len) {
       this.save();
+      void deleteCmsDocument('resource', id);
       return true;
     }
     return false;

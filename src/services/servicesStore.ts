@@ -1,4 +1,5 @@
 import { ServiceItem } from '../types';
+import { pushCmsCollection, syncCmsCollection } from './cmsSync';
 
 const SERVICES_STORAGE_KEY = 'ppo_cms_services_v1';
 const SERVICES_EVENT = 'ppo_cms_services_updated';
@@ -100,6 +101,7 @@ class ServicesStore {
 
   constructor() {
     this.load();
+    void this.syncFromCloud();
   }
 
   private load() {
@@ -120,10 +122,18 @@ class ServicesStore {
   private save() {
     try {
       localStorage.setItem(SERVICES_STORAGE_KEY, JSON.stringify(this.services));
+      void pushCmsCollection('service', this.services, (item) => item.slug);
       this.notify();
     } catch (e) {
       console.error('Failed to save services', e);
     }
+  }
+
+  public async syncFromCloud() {
+    await syncCmsCollection('service', this.services, (items) => {
+      this.services = items;
+      this.notify();
+    }, (item) => item.slug);
   }
 
   public getAll(): ServiceItem[] {

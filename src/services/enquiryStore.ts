@@ -1,4 +1,5 @@
 import { ClinicalEnquiry, EnquiryNote, EnquiryPriority, EnquirySource, EnquiryStatus } from '../types';
+import { deleteCmsDocument, pushCmsCollection, syncCmsCollection } from './cmsSync';
 
 const STORAGE_KEY = 'ppo_clinical_enquiries_v1';
 const EVENT_NAME = 'ppo_enquiry_store_updated';
@@ -229,6 +230,7 @@ class EnquiryStore {
 
   constructor() {
     this.init();
+    void this.syncFromCloud();
   }
 
   private init() {
@@ -250,12 +252,21 @@ class EnquiryStore {
   private persist() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(this.enquiries));
+      void pushCmsCollection('consultation', this.enquiries);
       if (typeof window !== 'undefined') {
         window.dispatchEvent(new CustomEvent(EVENT_NAME, { detail: { count: this.enquiries.length } }));
       }
     } catch (e) {
       console.error('Failed to persist enquiries', e);
     }
+  }
+
+  public async syncFromCloud() {
+    await syncCmsCollection('consultation', this.enquiries, (items) => {
+      this.enquiries = items;
+      this.initialized = true;
+      if (typeof window !== 'undefined') window.dispatchEvent(new CustomEvent(EVENT_NAME));
+    });
   }
 
   public getAll(): ClinicalEnquiry[] {
@@ -354,6 +365,7 @@ class EnquiryStore {
     this.enquiries = this.enquiries.filter((e) => e.id !== id);
     if (this.enquiries.length !== initialLen) {
       this.persist();
+      void deleteCmsDocument('consultation', id);
       return true;
     }
     return false;

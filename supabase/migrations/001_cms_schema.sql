@@ -56,8 +56,14 @@ drop policy if exists "CMS staff can manage content" on public.cms_documents;
 create policy "CMS staff can manage content"
 on public.cms_documents for all
 to authenticated
-using ((auth.jwt() -> 'user_metadata' ->> 'role') in ('admin', 'editor'))
-with check ((auth.jwt() -> 'user_metadata' ->> 'role') in ('admin', 'editor'));
+using (
+  (auth.jwt() -> 'user_metadata' ->> 'role') in ('admin', 'editor')
+  or (auth.jwt() ->> 'email') = 'admin@precisionprosthetics.in'
+)
+with check (
+  (auth.jwt() -> 'user_metadata' ->> 'role') in ('admin', 'editor')
+  or (auth.jwt() ->> 'email') = 'admin@precisionprosthetics.in'
+);
 
 -- Keep the browser-facing client safe: the service-role key must never be put in Vite variables.
 comment on table public.cms_documents is

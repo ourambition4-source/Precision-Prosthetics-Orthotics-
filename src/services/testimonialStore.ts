@@ -1,4 +1,5 @@
 import { DisplayNamePreference, TestimonialItem, TestimonialStatus } from '../types';
+import { deleteCmsDocument, pushCmsCollection, syncCmsCollection } from './cmsSync';
 
 const TESTIMONIAL_STORAGE_KEY = 'ppo_cms_testimonials_v1';
 const TESTIMONIAL_EVENT = 'ppo_cms_testimonials_updated';
@@ -125,6 +126,7 @@ class TestimonialStore {
 
   constructor() {
     this.load();
+    void this.syncFromCloud();
   }
 
   private load() {
@@ -145,10 +147,18 @@ class TestimonialStore {
   private save() {
     try {
       localStorage.setItem(TESTIMONIAL_STORAGE_KEY, JSON.stringify(this.testimonials));
+      void pushCmsCollection('testimonial', this.testimonials);
       this.notify();
     } catch (e) {
       console.error('Failed to save testimonials', e);
     }
+  }
+
+  public async syncFromCloud() {
+    await syncCmsCollection('testimonial', this.testimonials, (items) => {
+      this.testimonials = items;
+      this.notify();
+    });
   }
 
   public getAll(): TestimonialItem[] {
@@ -259,6 +269,7 @@ class TestimonialStore {
     this.testimonials = this.testimonials.filter((t) => t.id !== id);
     if (this.testimonials.length !== len) {
       this.save();
+      void deleteCmsDocument('testimonial', id);
       return true;
     }
     return false;

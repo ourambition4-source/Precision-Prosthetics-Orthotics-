@@ -117,6 +117,19 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
     setMedia(mediaStore.getAll());
     setSettings(settingsStore.getAllSettings());
 
+    // The stores are constructed before authentication is established. Hydrate
+    // again after the admin portal mounts so the signed-in Supabase session can
+    // pull private drafts and seed the shared CMS on a first deployment.
+    void Promise.all([
+      productStore.syncFromCloud(),
+      testimonialStore.syncFromCloud(),
+      servicesStore.syncFromCloud(),
+      resourcesStore.syncFromCloud(),
+      enquiryStore.syncFromCloud(),
+      mediaStore.syncFromCloud(),
+      settingsStore.syncFromCloud()
+    ]);
+
     const unsubProducts = productStore.subscribe(() => setProducts(productStore.getAll()));
     const unsubTestimonials = testimonialStore.subscribe(() => setTestimonials(testimonialStore.getAll()));
     const unsubServices = servicesStore.subscribe(() => setServices(servicesStore.getAll()));
