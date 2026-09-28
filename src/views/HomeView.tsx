@@ -76,7 +76,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
   };
 
   return (
-    <div className="w-full bg-[#F6F5F1] text-[#15282F]">
+    <div className="w-full bg-[#F6F5F1] text-[#15282F] flex flex-col">
       
       {/* -------------------------------------------------------------
           01. CINEMATIC FULL-SCREEN VIDEO HERO (100svh, min 760px desktop)
@@ -94,7 +94,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
       -------------------------------------------------------------- */}
       <section 
         id="core-care" 
-        className="py-20 lg:py-24 border-b border-[#A8B2B5]/30 scroll-mt-20"
+        className="order-2 py-20 lg:py-24 border-b border-[#A8B2B5]/30 scroll-mt-20"
         aria-label="Our Clinical Care"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -208,7 +208,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
           03. WHY PRECISION (Merged Clinical Care & Engineering Section)
       -------------------------------------------------------------- */}
       <section 
-        className="py-20 lg:py-24 bg-[#EDF2F1] border-b border-[#A8B2B5]/30"
+        className="order-4 py-20 lg:py-24 bg-[#EDF2F1] border-b border-[#A8B2B5]/30"
         aria-label="Clinical care meets precision engineering"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -306,7 +306,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
           03.5 VIRTUAL FITTING STUDIO (Wear Directly on Hand & Leg)
       -------------------------------------------------------------- */}
       <section 
-        className="py-20 lg:py-24 bg-[#102A34] text-white border-b border-[#2C5765] relative overflow-hidden"
+        className="order-5 py-20 lg:py-24 bg-[#102A34] text-white border-b border-[#2C5765] relative overflow-hidden"
         aria-label="AI Virtual Fitting Studio"
       >
         {/* Background ambient medical grid */}
@@ -418,7 +418,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
           04. FEATURED PRODUCTS (CMS-driven, max 3 desktop)
       -------------------------------------------------------------- */}
       <section 
-        className="py-20 lg:py-24 border-b border-[#A8B2B5]/30"
+        className="order-3 py-20 lg:py-24 border-b border-[#A8B2B5]/30"
         aria-label="Featured Mobility Solutions"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -510,7 +510,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
           05. SIMPLIFIED 4-STEP PATIENT JOURNEY
       -------------------------------------------------------------- */}
       <section 
-        className="py-20 lg:py-24 bg-[#EDF2F1] border-b border-[#A8B2B5]/30"
+        className="order-6 py-20 lg:py-24 bg-[#EDF2F1] border-b border-[#A8B2B5]/30"
         aria-label="Patient Journey"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -603,7 +603,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
           06. TESTIMONIALS (Max 3 Approved Testimonials)
       -------------------------------------------------------------- */}
       <section 
-        className="py-20 lg:py-24 border-b border-[#A8B2B5]/30"
+        className="order-7 py-20 lg:py-24 border-b border-[#A8B2B5]/30"
         aria-label="Patient Testimonials"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -675,7 +675,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
           07. FINAL CONSULTATION CTA
       -------------------------------------------------------------- */}
       <section 
-        className="py-20 lg:py-24 bg-[#102A34] text-[#F6F5F1]"
+        className="order-8 py-20 lg:py-24 bg-[#102A34] text-[#F6F5F1]"
         aria-label="Request Consultation"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
