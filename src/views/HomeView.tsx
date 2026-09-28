@@ -146,9 +146,8 @@ export const HomeView: React.FC<HomeViewProps> = ({
             >
               <div className="aspect-4/3 w-full overflow-hidden bg-[#EDF2F1]">
                 <img
-                  src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&q=80&w=1000"
-                  alt="Custom orthotic ankle brace and mobility support"
-                  referrerPolicy="no-referrer"
+                  src="/assets/precizon_custom_prosthetic_leg.png"
+                  alt="Custom prosthetic leg and clinical support"
                   className="w-full h-full object-cover group-hover:scale-103 transition-transform duration-500"
                 />
               </div>
