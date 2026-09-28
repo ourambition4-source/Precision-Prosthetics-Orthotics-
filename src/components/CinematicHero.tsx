@@ -182,7 +182,7 @@ export const CinematicHero: React.FC<CinematicHeroProps> = ({
       <div className="relative z-30 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 xl:pl-[8vw] pt-32 sm:pt-36 lg:pt-40 pb-16 lg:pb-20">
         <div className="max-w-[660px] space-y-6 sm:space-y-7">
           
-          {/* 1. EYEBROW & AI TRY-ON HIGHLIGHT */}
+          {/* 1. EYEBROW */}
           <div className="flex flex-wrap items-center gap-3">
             <div className="inline-flex items-center space-x-2.5">
               <span className="w-2 h-2 rounded-full bg-[#287A78] shadow-[0_0_8px_rgba(40,122,120,0.6)]" aria-hidden="true" />
@@ -190,18 +190,6 @@ export const CinematicHero: React.FC<CinematicHeroProps> = ({
                 PRECISION PROSTHETICS &amp; ORTHOTICS
               </span>
             </div>
-
-            {onOpenVisualizer && (
-              <button
-                type="button"
-                onClick={onOpenVisualizer}
-                className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-[#75AAA7]/25 hover:bg-[#75AAA7]/40 border border-[#75AAA7]/60 text-white text-[11px] font-bold tracking-wide transition-all shadow-md backdrop-blur-md cursor-pointer group"
-              >
-                <Sparkles className="w-3.5 h-3.5 text-[#38BDF8] group-hover:rotate-12 transition-transform" />
-                <span>✨ AI Virtual Try-On: Wear on Hand or Leg</span>
-                <ChevronRight className="w-3.5 h-3.5 text-[#75AAA7] group-hover:translate-x-0.5 transition-transform" />
-              </button>
-            )}
           </div>
 
           {/* 2. MAIN HEADLINE */}

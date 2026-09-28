@@ -80,65 +80,8 @@ export const Footer: React.FC<FooterProps> = ({
             </div>
           </div>
 
-          {/* Clinical Solutions */}
-          <div className="lg:col-span-3 space-y-4">
-            <h3 className="text-xs font-bold text-[#F6F5F1] uppercase tracking-widest">
-              Clinical Solutions
-            </h3>
-            <ul className="space-y-2.5 text-xs">
-              <li>
-                <button 
-                  onClick={() => handleNav('prosthetics')} 
-                  className="text-[#A8B2B5] hover:text-[#F6F5F1] transition-colors text-left"
-                >
-                  Lower-Limb Prosthetics
-                </button>
-              </li>
-              <li>
-                <button 
-                  onClick={() => handleNav('prosthetics')} 
-                  className="text-[#A8B2B5] hover:text-[#F6F5F1] transition-colors text-left"
-                >
-                  Upper-Limb Prosthetics
-                </button>
-              </li>
-              <li>
-                <button 
-                  onClick={() => handleNav('prosthetics')} 
-                  className="text-[#A8B2B5] hover:text-[#F6F5F1] transition-colors text-left"
-                >
-                  Diagnostic Check Sockets
-                </button>
-              </li>
-              <li>
-                <button 
-                  onClick={() => handleNav('orthotics')} 
-                  className="text-[#A8B2B5] hover:text-[#F6F5F1] transition-colors text-left"
-                >
-                  Custom AFOs &amp; KAFOs
-                </button>
-              </li>
-              <li>
-                <button 
-                  onClick={() => handleNav('orthotics')} 
-                  className="text-[#A8B2B5] hover:text-[#F6F5F1] transition-colors text-left"
-                >
-                  Spinal &amp; Pediatric Bracing
-                </button>
-              </li>
-              <li>
-                <button 
-                  onClick={() => handleNav('rehabilitation')} 
-                  className="text-[#A8B2B5] hover:text-[#F6F5F1] transition-colors text-left"
-                >
-                  Gait &amp; Mobility Rehabilitation
-                </button>
-              </li>
-            </ul>
-          </div>
-
           {/* Patient Care */}
-          <div className="lg:col-span-2 space-y-4">
+          <div className="lg:col-span-3 space-y-4">
             <h3 className="text-xs font-bold text-[#F6F5F1] uppercase tracking-widest">
               Patient Care
             </h3>
@@ -161,26 +104,10 @@ export const Footer: React.FC<FooterProps> = ({
               </li>
               <li>
                 <button 
-                  onClick={() => handleNav('about')} 
-                  className="text-[#A8B2B5] hover:text-[#F6F5F1] transition-colors text-left"
-                >
-                  About Our Approach
-                </button>
-              </li>
-              <li>
-                <button 
                   onClick={() => handleNav('products')} 
                   className="text-[#A8B2B5] hover:text-[#F6F5F1] transition-colors text-left"
                 >
                   Mobility Products
-                </button>
-              </li>
-              <li>
-                <button 
-                  onClick={() => handleNav('resources')} 
-                  className="text-[#A8B2B5] hover:text-[#F6F5F1] transition-colors text-left"
-                >
-                  Limb Care &amp; FAQs
                 </button>
               </li>
               <li>
@@ -195,7 +122,7 @@ export const Footer: React.FC<FooterProps> = ({
           </div>
 
           {/* Contact Details with Interactive Popovers */}
-          <div className="lg:col-span-3 space-y-4">
+          <div className="lg:col-span-5 space-y-4">
             <h3 className="text-xs font-bold text-[#F6F5F1] uppercase tracking-widest">
               Clinic &amp; Contact
             </h3>
