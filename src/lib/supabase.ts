@@ -41,18 +41,20 @@ const getSupabaseCredentials = () => {
 
 const credentials = getSupabaseCredentials();
 
-// Fallback dummy credentials when environment variables are not yet configured
-// This prevents application startup crashes during build time or initial deployment
-const FALLBACK_URL = 'https://placeholder-project.supabase.co';
-const FALLBACK_ANON_KEY = 'placeholder-anon-key';
+// Browser-safe project defaults. The publishable key is intentionally safe to
+// ship to the client when RLS policies protect every table. Deployments can
+// override these with VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY.
+const FALLBACK_URL = 'https://koixjwgsbknhszastuez.supabase.co';
+const FALLBACK_ANON_KEY = 'sb_publishable_q7XTu5Nh8bpovx-T8-8yug_yZqJZ7VF';
 
 export const isSupabaseConfigured = (): boolean => {
   const current = getSupabaseCredentials();
+  const url = current.url || FALLBACK_URL;
+  const anonKey = current.anonKey || FALLBACK_ANON_KEY;
   return Boolean(
-    current.url && 
-    current.anonKey && 
-    current.url !== FALLBACK_URL && 
-    !current.url.includes('placeholder-project')
+    url &&
+    anonKey &&
+    !url.includes('placeholder-project')
   );
 };
 
