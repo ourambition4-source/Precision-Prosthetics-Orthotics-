@@ -17,7 +17,8 @@ app.use(express.json({ limit: '30mb' }));
 app.use(express.urlencoded({ extended: true, limit: '30mb' }));
 
 // NVIDIA API configuration provided by user
-const NVIDIA_API_KEY = process.env.NVIDIA_API_KEY || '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';
+// Keep provider credentials in Vercel environment variables. Never commit API keys.
+const NVIDIA_API_KEY = process.env.NVIDIA_API_KEY || '';
 const NVIDIA_BASE_URL = 'https://integrate.api.nvidia.com/v1';
 
 // Health check endpoint
@@ -219,7 +220,9 @@ function generateClinicalFallback(limbType?: string, deviceName?: string) {
   };
 }
 
-// Start Server with Vite Middleware
+export { app };
+
+// Start Server with Vite Middleware for local development or a traditional Node host.
 async function startServer() {
   if (process.env.NODE_ENV === 'production') {
     app.use(express.static(path.join(__dirname, 'dist')));
@@ -239,4 +242,6 @@ async function startServer() {
   });
 }
 
-startServer();
+if (process.env.VERCEL !== '1') {
+  startServer();
+}
