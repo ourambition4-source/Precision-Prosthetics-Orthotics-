@@ -8,8 +8,7 @@ import {
   ArrowUpRight, 
   Quote,
   ShieldCheck,
-  Navigation,
-  Upload
+  Navigation
 } from 'lucide-react';
 import { COMPANY_CONFIG } from '../data/companyConfig';
 import { Logo } from './Logo';
@@ -24,14 +23,12 @@ interface FooterProps {
   setActiveTab: (tab: NavTab) => void;
   onOpenConsultation: () => void;
   onOpenPrivacy: () => void;
-  onOpenLogoUpload?: () => void;
 }
 
 export const Footer: React.FC<FooterProps> = ({ 
   setActiveTab, 
   onOpenConsultation,
-  onOpenPrivacy,
-  onOpenLogoUpload
+  onOpenPrivacy
 }) => {
   const handleNav = (tab: NavTab) => {
     setActiveTab(tab);
@@ -49,18 +46,8 @@ export const Footer: React.FC<FooterProps> = ({
           <div className="lg:col-span-4 space-y-6">
             <div className="flex flex-col space-y-2">
               <div className="flex items-center">
-                <Logo size="md" variant="white" onOpenUpload={onOpenLogoUpload} />
+                <Logo size="md" variant="white" />
               </div>
-              {onOpenLogoUpload && (
-                <button
-                  type="button"
-                  onClick={onOpenLogoUpload}
-                  className="inline-flex items-center space-x-1.5 text-[11px] text-[#A8B2B5] hover:text-white transition-colors cursor-pointer w-fit pt-0.5"
-                >
-                  <Upload className="w-3 h-3 text-[#75AAA7]" />
-                  <span>Upload / Customize Brand Logo</span>
-                </button>
-              )}
             </div>
 
             <p className="text-xs sm:text-sm text-[#A8B2B5] leading-relaxed max-w-sm">
