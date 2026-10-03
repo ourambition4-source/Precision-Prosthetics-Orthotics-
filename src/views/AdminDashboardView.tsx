@@ -276,7 +276,7 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
   };
 
   return (
-    <div className="min-h-screen bg-slate-100 flex flex-col md:flex-row text-slate-900 font-sans antialiased">
+    <div className="min-h-screen bg-slate-100 flex flex-col lg:flex-row overflow-x-hidden text-slate-900 font-sans antialiased">
       {/* Sidebar */}
       <AdminSidebar
         currentTab={currentTab}
