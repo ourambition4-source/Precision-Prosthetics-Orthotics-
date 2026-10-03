@@ -24,11 +24,11 @@ export const SEO_PAGE_REGISTRY: Record<string, PageSEOMetadata> = {
     title: 'Prosthetic Limbs & Bionic Solutions | PRECIZON Greater Noida',
     description: 'Advanced myoelectric bionic hands, microprocessor C-Leg knees, Cheetah running blades & elevated vacuum transtibial sockets in Greater Noida West.',
     keywords: 'prosthetic leg Greater Noida, bionic hand Noida, microprocessor knee Delhi NCR, below knee prosthesis price, Cheetah running blade, amputee socket clinic',
-    canonicalPath: '/#prosthetics',
+    canonicalPath: '/prosthetics',
     ogType: 'website',
     breadcrumbs: [
       { name: 'Home', item: 'https://precizon.in/' },
-      { name: 'Prosthetics', item: 'https://precizon.in/#prosthetics' }
+      { name: 'Prosthetics', item: 'https://precizon.in/prosthetics' }
     ],
     clinicalFocus: 'Upper & lower limb prosthetics, myoelectric sensors, dynamic carbon keels, and custom silicone sockets.'
   },
@@ -36,11 +36,11 @@ export const SEO_PAGE_REGISTRY: Record<string, PageSEOMetadata> = {
     title: 'Custom Orthotic Braces & Foot Drop AFOs | PRECIZON Noida',
     description: 'Custom carbon fiber AFOs, knee braces, pediatric orthoses & spinal braces custom-fabricated for foot drop, stroke, and musculoskeletal recovery.',
     keywords: 'AFO brace Noida, foot drop brace Greater Noida West, custom carbon AFO Delhi NCR, pediatric KAFO, knee brace osteoarthritis, spinal brace clinic',
-    canonicalPath: '/#orthotics',
+    canonicalPath: '/orthotics',
     ogType: 'website',
     breadcrumbs: [
       { name: 'Home', item: 'https://precizon.in/' },
-      { name: 'Orthotics', item: 'https://precizon.in/#orthotics' }
+      { name: 'Orthotics', item: 'https://precizon.in/orthotics' }
     ],
     clinicalFocus: 'Dynamic energy-storing AFOs, pediatric supramalleolar orthoses, and biomechanical gait correction.'
   },
@@ -48,11 +48,11 @@ export const SEO_PAGE_REGISTRY: Record<string, PageSEOMetadata> = {
     title: 'Prosthetic & Orthotic Device Catalog | PRECIZON Clinical Solutions',
     description: 'Explore precision bionic hands, running blades, microprocessor knees, dynamic carbon AFOs and superhero pediatric prosthetics in Gaur City.',
     keywords: 'prosthetic catalog India, bionic hand cost Noida, running blade price, dynamic AFO catalog, artificial limb models',
-    canonicalPath: '/#products',
+    canonicalPath: '/products',
     ogType: 'website',
     breadcrumbs: [
       { name: 'Home', item: 'https://precizon.in/' },
-      { name: 'Products', item: 'https://precizon.in/#products' }
+      { name: 'Products', item: 'https://precizon.in/products' }
     ],
     clinicalFocus: 'High-impact carbon fiber, microprocessor hydraulics, and personalized aesthetic silicone finishes.'
   },
@@ -60,11 +60,11 @@ export const SEO_PAGE_REGISTRY: Record<string, PageSEOMetadata> = {
     title: 'AI Virtual Fitting Studio | Try Prosthetics on Your Limb | PRECIZON',
     description: 'Virtually wear bionic hands, running blades & carbon AFOs on your own photo with our AI vision fitting visualizer. Powered by clinical biomechanics.',
     keywords: 'virtual prosthetic fitting, try on prosthetic online, bionic hand preview, AI limb visualizer, artificial limb simulation',
-    canonicalPath: '/#visualizer',
+    canonicalPath: '/visualizer',
     ogType: 'website',
     breadcrumbs: [
       { name: 'Home', item: 'https://precizon.in/' },
-      { name: 'Virtual Fitting', item: 'https://precizon.in/#visualizer' }
+      { name: 'Virtual Fitting', item: 'https://precizon.in/visualizer' }
     ],
     clinicalFocus: 'AI-assisted pre-consultation visual fitting, socket alignment, and K-level mobility rating.'
   },
@@ -72,11 +72,11 @@ export const SEO_PAGE_REGISTRY: Record<string, PageSEOMetadata> = {
     title: 'Gait Training & Amputee Rehabilitation | PRECIZON Clinic',
     description: 'Structured amputee rehabilitation, parallel bar gait training, prosthetic desensitization & muscle strengthening at Gaur City Centre clinic.',
     keywords: 'amputee gait training Greater Noida, prosthetic rehabilitation Noida, physical therapy after amputation, parallel bar walking Delhi NCR',
-    canonicalPath: '/#rehabilitation',
+    canonicalPath: '/rehabilitation',
     ogType: 'website',
     breadcrumbs: [
       { name: 'Home', item: 'https://precizon.in/' },
-      { name: 'Rehabilitation', item: 'https://precizon.in/#rehabilitation' }
+      { name: 'Rehabilitation', item: 'https://precizon.in/rehabilitation' }
     ],
     clinicalFocus: 'Phase 1–4 amputee gait restoration, stumble recovery drills, and daily mobility coaching.'
   },
@@ -84,11 +84,11 @@ export const SEO_PAGE_REGISTRY: Record<string, PageSEOMetadata> = {
     title: 'Patient Stories & Mobility Outcomes | PRECIZON Greater Noida',
     description: 'Inspiring recovery journeys of amputees, stroke survivors, and pediatric patients walking, running, and working with custom PRECIZON prostheses.',
     keywords: 'amputee success stories India, prosthetic patient testimonials Noida, artificial limb reviews Delhi NCR, carbon running blade runner story',
-    canonicalPath: '/#stories',
+    canonicalPath: '/testimonials',
     ogType: 'website',
     breadcrumbs: [
       { name: 'Home', item: 'https://precizon.in/' },
-      { name: 'Patient Stories', item: 'https://precizon.in/#stories' }
+      { name: 'Patient Stories', item: 'https://precizon.in/testimonials' }
     ],
     clinicalFocus: 'Documented functional outcomes, return-to-work case studies, and athletic milestones.'
   },
@@ -96,11 +96,11 @@ export const SEO_PAGE_REGISTRY: Record<string, PageSEOMetadata> = {
     title: 'The Patient Fitting Journey | Clinical Protocols at PRECIZON',
     description: 'Step-by-step clinical prosthetic fitting process: 3D scanning, diagnostic test sockets, laser biomechanical alignment, and lifelong care.',
     keywords: 'prosthetic fitting process, how to get artificial limb, diagnostic test socket, 3D limb casting Noida, prosthetic alignment steps',
-    canonicalPath: '/#journey',
+    canonicalPath: '/journey',
     ogType: 'website',
     breadcrumbs: [
       { name: 'Home', item: 'https://precizon.in/' },
-      { name: 'Patient Journey', item: 'https://precizon.in/#journey' }
+      { name: 'Patient Journey', item: 'https://precizon.in/journey' }
     ],
     clinicalFocus: 'Transparent 5-step clinical methodology prioritizing socket comfort and residual limb health.'
   },
@@ -108,11 +108,11 @@ export const SEO_PAGE_REGISTRY: Record<string, PageSEOMetadata> = {
     title: 'Clinical Knowledge & Answer Engine | FAQs & Guidance | PRECIZON',
     description: 'Authoritative answers to prosthetic costs, skin care, phantom limb pain, foot drop recovery & insurance reimbursement in Greater Noida West.',
     keywords: 'prosthetic FAQs India, artificial limb cost Delhi NCR, phantom pain relief, foot drop exercise guide, amputee skin hygiene',
-    canonicalPath: '/#resources',
+    canonicalPath: '/resources',
     ogType: 'website',
     breadcrumbs: [
       { name: 'Home', item: 'https://precizon.in/' },
-      { name: 'Resources & AEO', item: 'https://precizon.in/#resources' }
+      { name: 'Resources & AEO', item: 'https://precizon.in/resources' }
     ],
     clinicalFocus: 'Evidence-based patient education, clinical FAQs, and voice-search optimized knowledge base.'
   },
@@ -120,11 +120,11 @@ export const SEO_PAGE_REGISTRY: Record<string, PageSEOMetadata> = {
     title: 'About PRECIZON Prosthetics & Orthotics | Gaur City Centre Clinic',
     description: 'Meet the clinical prosthetic and orthotic specialists at Gaur City Centre, Greater Noida West. Anatomical precision, empathetic care & certified prosthetists.',
     keywords: 'about PRECIZON, prosthetist Greater Noida West, orthotist Gaur City, certified prosthetic clinic Noida, artificial limb specialist Delhi NCR',
-    canonicalPath: '/#about',
+    canonicalPath: '/about',
     ogType: 'website',
     breadcrumbs: [
       { name: 'Home', item: 'https://precizon.in/' },
-      { name: 'About Clinic', item: 'https://precizon.in/#about' }
+      { name: 'About Clinic', item: 'https://precizon.in/about' }
     ],
     clinicalFocus: 'Clinical certifications, ethical transparency, custom fabrication lab, and multidisciplinary care.'
   },
@@ -132,11 +132,11 @@ export const SEO_PAGE_REGISTRY: Record<string, PageSEOMetadata> = {
     title: 'Contact & Clinic Directions | Gaur City Centre, Greater Noida West',
     description: 'Visit Shop LG-289 & 298, Gaur City Centre, Sector 4, Greater Noida West. Call 08062757180 or chat on WhatsApp for consultation bookings.',
     keywords: 'prosthetic clinic near me, Gaur City Centre clinic address, Greater Noida West artificial limb contact, book prosthetic appointment Noida',
-    canonicalPath: '/#contact',
+    canonicalPath: '/contact',
     ogType: 'website',
     breadcrumbs: [
       { name: 'Home', item: 'https://precizon.in/' },
-      { name: 'Contact & Directions', item: 'https://precizon.in/#contact' }
+      { name: 'Contact & Directions', item: 'https://precizon.in/contact' }
     ],
     clinicalFocus: 'Clinic appointments, accessible elevator entrance, emergency socket repairs, and direct contact channels.'
   }
