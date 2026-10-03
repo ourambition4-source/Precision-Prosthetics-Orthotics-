@@ -12,7 +12,7 @@ export const SEO_PAGE_REGISTRY: Record<string, PageSEOMetadata> = {
   home: {
     title: 'PRECIZON Prosthetics & Orthotics | Greater Noida West & Delhi NCR',
     description: 'Personalized bionic hands, Cheetah running blades, carbon AFO braces & amputee rehabilitation at Gaur City Centre, Greater Noida West. Call 08062757180.',
-    keywords: 'prosthetics Greater Noida West, artificial limbs Noida, orthotics clinic Gaur City, bionic hand Delhi NCR, Cheetah running blade India, carbon AFO brace, foot drop support',
+    keywords: 'prosthetics, prosthetic limb, prosthetic leg, artificial limb, custom prosthesis, prosthetic socket, orthotics, orthotic brace, AFO brace, bionic hand, microprocessor knee, amputee rehabilitation, gait training, prosthetics Greater Noida West, artificial limbs Noida, orthotics clinic Gaur City',
     canonicalPath: '/',
     ogType: 'website',
     breadcrumbs: [
@@ -23,7 +23,7 @@ export const SEO_PAGE_REGISTRY: Record<string, PageSEOMetadata> = {
   prosthetics: {
     title: 'Prosthetic Limbs & Bionic Solutions | PRECIZON Greater Noida',
     description: 'Advanced myoelectric bionic hands, microprocessor C-Leg knees, Cheetah running blades & elevated vacuum transtibial sockets in Greater Noida West.',
-    keywords: 'prosthetic leg Greater Noida, bionic hand Noida, microprocessor knee Delhi NCR, below knee prosthesis price, Cheetah running blade, amputee socket clinic',
+    keywords: 'prosthetic leg, artificial leg, below knee prosthesis, above knee prosthesis, custom prosthetic limb, prosthetic socket, bionic hand, myoelectric hand, microprocessor knee, running blade, Cheetah running blade, amputee socket clinic, prosthetic leg Greater Noida',
     canonicalPath: '/prosthetics',
     ogType: 'website',
     breadcrumbs: [
@@ -35,7 +35,7 @@ export const SEO_PAGE_REGISTRY: Record<string, PageSEOMetadata> = {
   orthotics: {
     title: 'Custom Orthotic Braces & Foot Drop AFOs | PRECIZON Noida',
     description: 'Custom carbon fiber AFOs, knee braces, pediatric orthoses & spinal braces custom-fabricated for foot drop, stroke, and musculoskeletal recovery.',
-    keywords: 'AFO brace Noida, foot drop brace Greater Noida West, custom carbon AFO Delhi NCR, pediatric KAFO, knee brace osteoarthritis, spinal brace clinic',
+    keywords: 'orthotics, orthotic brace, AFO brace, ankle foot orthosis, carbon AFO, foot drop brace, KAFO brace, knee orthosis, spinal brace, scoliosis brace, pediatric orthotics, custom carbon AFO, foot drop brace Greater Noida West',
     canonicalPath: '/orthotics',
     ogType: 'website',
     breadcrumbs: [
@@ -47,7 +47,7 @@ export const SEO_PAGE_REGISTRY: Record<string, PageSEOMetadata> = {
   products: {
     title: 'Prosthetic & Orthotic Device Catalog | PRECIZON Clinical Solutions',
     description: 'Explore precision bionic hands, running blades, microprocessor knees, dynamic carbon AFOs and superhero pediatric prosthetics in Gaur City.',
-    keywords: 'prosthetic catalog India, bionic hand cost Noida, running blade price, dynamic AFO catalog, artificial limb models',
+    keywords: 'prosthetic products, prosthetic catalog, artificial limb models, prosthetic leg types, bionic hand, myoelectric hand, microprocessor knee, running blade, dynamic AFO, orthotic brace, prosthetic device selection',
     canonicalPath: '/products',
     ogType: 'website',
     breadcrumbs: [
@@ -71,7 +71,7 @@ export const SEO_PAGE_REGISTRY: Record<string, PageSEOMetadata> = {
   rehabilitation: {
     title: 'Gait Training & Amputee Rehabilitation | PRECIZON Clinic',
     description: 'Structured amputee rehabilitation, parallel bar gait training, prosthetic desensitization & muscle strengthening at Gaur City Centre clinic.',
-    keywords: 'amputee gait training Greater Noida, prosthetic rehabilitation Noida, physical therapy after amputation, parallel bar walking Delhi NCR',
+    keywords: 'amputee rehabilitation, prosthetic rehabilitation, gait training, prosthetic walking training, balance training after amputation, physical therapy after amputation, parallel bar walking, mobility training, residual limb care, gait correction',
     canonicalPath: '/rehabilitation',
     ogType: 'website',
     breadcrumbs: [
