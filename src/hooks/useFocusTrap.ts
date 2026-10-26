@@ -28,6 +28,13 @@ export function useFocusTrap<T extends HTMLElement = HTMLDivElement>({
 }: UseFocusTrapOptions) {
   const containerRef = useRef<T | null>(null);
   const previousActiveElementRef = useRef<HTMLElement | null>(null);
+  // Keep the latest close callback without making the focus-trap lifecycle
+  // restart every time a parent re-renders (for example, on each keystroke).
+  const onCloseRef = useRef(onClose);
+
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
 
   const getFocusableElements = useCallback((): HTMLElement[] => {
     if (!containerRef.current) return [];
@@ -72,10 +79,10 @@ export function useFocusTrap<T extends HTMLElement = HTMLDivElement>({
     }, 50);
 
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && closeOnEscape && onClose) {
+      if (e.key === 'Escape' && closeOnEscape && onCloseRef.current) {
         e.preventDefault();
         e.stopPropagation();
-        onClose();
+        onCloseRef.current?.();
         return;
       }
 
@@ -126,8 +133,6 @@ export function useFocusTrap<T extends HTMLElement = HTMLDivElement>({
     };
   }, [
     isOpen,
-    onClose,
-    initialFocusRef,
     closeOnEscape,
     preventScroll,
     returnFocus,
